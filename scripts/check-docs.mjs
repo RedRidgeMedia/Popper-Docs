@@ -6,6 +6,8 @@ import { fileURLToPath } from "node:url";
 const ROOT = join(fileURLToPath(new URL(".", import.meta.url)), "..");
 const SKIP_DIRS = new Set([".git", ".omc", "node_modules", ".mintlify"]);
 const BRAND_BLUE = "#4c8dff";
+// Same hue as BRAND_BLUE, the lightest that reaches 4.5:1 on white, so `mint a11y` passes in light mode.
+const LIGHT_MODE_BLUE = "#186cff";
 
 // Kept identical to the POPPER app's own user-copy test, so docs and app ban the same words.
 const banned =
@@ -138,8 +140,10 @@ export function checkNav(docsJson, files) {
 export function checkConfig(docsJson, docsJsonText, assets) {
   const failures = [];
   if (docsJson.name !== "POPPER") failures.push({ id: "C1", where: "docs.json:1", msg: `name is "${docsJson.name}"` });
-  if (docsJson.colors?.primary?.toLowerCase() !== BRAND_BLUE) {
-    failures.push({ id: "C1", where: "docs.json:1", msg: `colors.primary is "${docsJson.colors?.primary}"` });
+  for (const [key, want] of [["primary", LIGHT_MODE_BLUE], ["dark", BRAND_BLUE]]) {
+    if (docsJson.colors?.[key]?.toLowerCase() !== want) {
+      failures.push({ id: "C1", where: "docs.json:1", msg: `colors.${key} is "${docsJson.colors?.[key]}"` });
+    }
   }
   docsJsonText.split("\n").forEach((line, i) => {
     if (!/"\$schema"/.test(line) && STARTER.test(line)) {

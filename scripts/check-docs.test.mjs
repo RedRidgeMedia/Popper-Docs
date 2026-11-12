@@ -56,9 +56,14 @@ test("checkNav flags missing pages, missing frontmatter and orphans", () => {
   assert.deepEqual(where, ["C4 index.mdx:1", "C4 docs.json:1", "C5 orphan.mdx:1"]);
 });
 
+test("checkConfig passes the brand colors", () => {
+  const docs = { name: "POPPER", colors: { primary: "#186CFF", dark: "#4C8DFF" } };
+  assert.deepEqual(checkConfig(docs, "{}", { "favicon.svg": "#4C8DFF" }), []);
+});
+
 test("checkConfig flags starter name, color, text and logos", () => {
   const docs = { name: "Mintlify Starter Kit", colors: { primary: "#16A34A" } };
   const text = '{\n  "$schema": "https://mintlify.com/docs.json",\n  "name": "Mintlify Starter Kit"\n}';
   const failures = checkConfig(docs, text, { "favicon.svg": null, "logo/dark.svg": "<svg fill='#4c8dff'/>" });
-  assert.deepEqual(ids(failures), ["C1", "C1", "C2", "C3"]);
+  assert.deepEqual(ids(failures), ["C1", "C1", "C1", "C2", "C3"]);
 });
