@@ -1,0 +1,70 @@
+---
+title: "Run a review"
+description: "Pick a folder, a repo or a pull request, pick your agents, and start."
+icon: "play"
+---
+
+Click **New Review** in the sidebar. The screen has four parts: **Target**, **Depth**, **Agents** and **Focus**.
+
+## 1. Pick a target
+
+<Tabs>
+  <Tab title="Folder">
+    Paste the path to your project, such as `/Users/you/code/my-app`. Folders you reviewed before show under **Recent**.
+
+    - **A git folder:** POPPER reviews your changes since the last commit, plus new files you haven't committed yet.
+    - **A plain folder:** POPPER reviews every file.
+
+    <Note>
+    A git folder with no changes has nothing to review. Edit a file, or review a pull request.
+    </Note>
+  </Tab>
+  <Tab title="Repository">
+    Type the repo as `owner/repo`. POPPER reviews every file in the repo.
+  </Tab>
+  <Tab title="Pull request">
+    Paste the PR link, such as `https://github.com/owner/repo/pull/42`. POPPER reviews only what the PR changes.
+  </Tab>
+</Tabs>
+
+<Warning>
+Repos and pull requests need the GitHub CLI (`gh`) on this Mac. Install it, run `gh auth login`, then start the review again. POPPER uses your own `gh` sign-in to read GitHub.
+</Warning>
+
+## 2. Pick a depth
+
+Quick is fast and catches the loud stuff. Pentest goes deepest. See [Review depths](/review/review-depths) to pick one.
+
+## 3. Pick your agents
+
+A review uses two agents:
+
+- **Review** finds possible bugs.
+- **Validate** tries to disprove each bug. Only what holds up reaches you.
+
+Pick two different agents if you can. Two different agents catch more.
+
+You only see agents you've added in **Settings**. See [Connect your AI](/get-started/connect-your-ai).
+
+### Reviewer mode
+
+| Mode | What it does |
+|---|---|
+| **Parallel Reviewers** | Reviews separate areas at the same time. It can use more of your agent limits. |
+| **Single Reviewer** | Reviews one area at a time. |
+
+Open **Advanced** to pick a model and an effort for each agent. Leave them on automatic and POPPER picks.
+
+## 4. Add a focus (optional)
+
+Tell POPPER what to look at in plain words in **Custom review**. For example: "Follow the billing webhooks and check retry handling."
+
+Turn on **Include test files** if you want your tests reviewed too. They're skipped by default.
+
+## 5. Start
+
+Click **Start local review**. Findings show up as POPPER finds them. See [Read your findings](/review/read-findings).
+
+<Tip>
+Want this review to run again later? Click **Schedule** and pick when. See [Schedule a review](/review/schedules).
+</Tip>

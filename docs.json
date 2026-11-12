@@ -56,6 +56,19 @@
               "get-started/connect-your-ai",
               "get-started/how-popper-keeps-code-safe"
             ]
+          },
+          {
+            "group": "Code review",
+            "icon": "magnifying-glass",
+            "pages": [
+              "review/run-a-review",
+              "review/review-depths",
+              "review/read-findings",
+              "review/apply-a-fix",
+              "review/live-checks",
+              "review/saved-reviews-and-exports",
+              "review/schedules"
+            ]
           }
         ]
       }

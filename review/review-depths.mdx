@@ -1,0 +1,31 @@
+---
+title: "Review depths"
+description: "Pick how deep POPPER looks, from a Quick check to a full Pentest."
+icon: "layer-group"
+---
+
+Depth decides how hard POPPER looks. Quick when you're in a hurry. Pentest when it's going to production.
+
+| Depth | What POPPER looks for |
+|---|---|
+| **Quick** | Fast checks for common bugs and security risks. It takes a few minutes and catches the loud stuff. |
+| **Standard** | Everyday bugs and common security risks. |
+| **Thorough** | Edge cases and attack paths across related files. |
+| **Deep** | Every part reviewed twice, once for bugs and once for security. |
+| **Pentest** | Every finding is attacked again, plus live checks on URLs you confirm. |
+
+<Tip>
+New to POPPER? Start with **Quick**.
+</Tip>
+
+## Pentest and live checks
+
+Pentest is the only depth that can test a running app. It shows a **Live checks** panel on New Review. See [Live checks](/review/live-checks).
+
+## Set the model and effort for each depth
+
+You can pick a default model and effort for each depth. Open **Settings**, then **General**, and use **Model and effort by depth**. Each new review can still pick its own.
+
+## Depths for GitHub pull requests
+
+Automatic reviews on GitHub use **Standard** or **Thorough**. Live checks run only in reviews you start yourself.

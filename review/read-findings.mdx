@@ -1,0 +1,71 @@
+---
+title: "Read your findings"
+description: "Understand severity, proof and the 0 to 100 risk score on each finding."
+icon: "list-check"
+---
+
+Findings show up while the review runs. Each one gets checked before it lands. Every real bug comes with proof, a 0 to 100 risk score and a fix.
+
+## How findings move
+
+| Status | What it means |
+|---|---|
+| **Found** | The review agent reported a possible bug. It isn't checked yet. |
+| **Checking** | The validate agent is trying to disprove it. |
+| **Confirmed** | It was checked against the code and it holds up. |
+| **Disproved** | It was checked against the code and it doesn't hold up. |
+
+Use the filter at the top of the list to show **All**, **Confirmed**, **Checking** or **Disproved**.
+
+## What to fix first
+
+Confirmed findings land in three groups:
+
+| Group | Severity |
+|---|---|
+| **Fix now** | Critical and high |
+| **Fix soon** | Medium |
+| **Worth a look** | Low |
+
+### The risk score
+
+Every confirmed bug gets a risk score from 0 to 100, so you fix the scary ones first. Only confirmed findings get a score.
+
+Sort the list with **Highest risk first**, **Lowest risk first**, **Newest first**, **Oldest first**, **File and line** or **Name A–Z**.
+
+## Inside a finding
+
+Click a finding to open it. You'll see:
+
+- **Proof:** the code and the reason it's a real bug.
+- **How it happens:** the steps that lead to the bug.
+- **How to fix it:** what to change.
+- **Where:** the file and line.
+
+## Packages with known security holes
+
+The **Packages** panel lists known security holes in packages your project uses. A package on the US government's list of holes attackers are using right now (CISA KEV) gets a **Known exploited** badge.
+
+POPPER needs a lockfile (the file that pins your package versions) to check packages.
+
+## Move with the keyboard
+
+| Key | What it does |
+|---|---|
+| <kbd>J</kbd> or <kbd>↓</kbd> | Next finding |
+| <kbd>K</kbd> or <kbd>↑</kbd> | Previous finding |
+| <kbd>Esc</kbd> | Close the finding |
+
+## Tell POPPER what you think
+
+Each finding has a thumbs up and a thumbs down.
+
+- **Thumbs up:** this finding was useful.
+- **Thumbs down:** this finding isn't useful. Pick a reason, such as **Not a bug**, **Already handled** or **Too minor**, and add a note if you like.
+
+A finding you vote down shows as **Rejected by you**. See [Apply a fix](/review/apply-a-fix) to undo it.
+
+## Other tabs
+
+- **Heatmap** shows which files have confirmed findings.
+- **Overview** sums up the run when it's ready.
