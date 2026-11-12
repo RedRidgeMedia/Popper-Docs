@@ -48,9 +48,13 @@
         "groups": [
           {
             "group": "Get started",
+            "icon": "rocket",
             "pages": [
               "index",
-              "quickstart"
+              "quickstart",
+              "get-started/install",
+              "get-started/connect-your-ai",
+              "get-started/how-popper-keeps-code-safe"
             ]
           }
         ]

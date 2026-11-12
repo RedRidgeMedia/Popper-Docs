@@ -1,47 +1,53 @@
 ---
 title: "Quickstart"
-description: "Begin with a guide on the fastest path to a successful outcome"
+description: "Download POPPER, connect your account and run your first review."
+icon: "rocket"
 ---
 
-Describe how someone begins using your product. What is the first thing they need to do? Are there any prerequisites?
-
-A quickstart should take someone from zero to using your product. They'll get a quick win and a sense of what they can accomplish.
-
-## Prerequisites
-
-Before you begin, you must have:
-
-- Requirement one (for example, Node.js 18+, a free account, an API key)
-- Requirement two (for example, a compatible device, a compatible browser, a compatible operating system)
-
-## Get started
+You'll need a Mac and at least one AI coding tool you're signed in to, such as Claude Code or Codex.
 
 <Steps>
-  <Step title="Install">
-    Describe how to install your product or sign up.
-
-    ```bash
-    npm install your-package
-    ```
+  <Step title="Download POPPER">
+    Go to [popper.buzz](https://popper.buzz) and click **Download for Mac**. Make a POPPER account if you don't have one yet. Then open the app.
   </Step>
-  <Step title="Configure">
-    Describe any setup or configuration needed before first use.
+  <Step title="Connect your POPPER account">
+    Reviews run on your POPPER account. Click **Account** in the sidebar, then click **Connect**.
 
-    ```bash
-    your-cli init
-    ```
+    Your browser opens. Sign in there. The app updates when you're done and shows **Connected as** your email.
   </Step>
-  <Step title="Run it">
-    Show the first thing a user does to see it working.
+  <Step title="Check your AI tool">
+    Open **Settings**, then **Providers**. Pick the agent you use, such as Claude Code.
 
-    ```bash
-    your-cli start
-    ```
+    POPPER uses the agent's own sign-in. If it shows **Signed out**, sign in with that agent's own app first. For Claude Code, open a terminal and type `claude`.
+  </Step>
+  <Step title="Pick what to review">
+    Click **New Review**. Under **Target**, choose **Folder** and paste the path to your project.
+
+    In a git folder, POPPER reviews your changes since the last commit, plus new files. In a plain folder, it reviews every file.
+  </Step>
+  <Step title="Pick a depth and two agents">
+    Under **Depth**, pick **Quick**. It takes a few minutes and catches the loud stuff.
+
+    Under **Agents**, pick a **Review** agent to find possible bugs. Then pick a **Validate** agent to try to disprove each one. Two different agents catch more.
+  </Step>
+  <Step title="Start and read your first finding">
+    Click **Start local review**. Findings show up as POPPER finds them. Each one gets checked before it lands.
+
+    Click a finding to see the proof, the risk score and how to fix it.
   </Step>
 </Steps>
 
 <Tip>
-  Give people a way to get help. This could be a link to a support page, a chat with a customer support agent, or a forum for your product.
-
-  Example: Need help? Reach out to us at [support@yourcompany.com](mailto:support@yourcompany.com).
+No real bugs found? Enjoy it. It doesn't happen often.
 </Tip>
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Connect your AI" icon="plug" href="/get-started/connect-your-ai">
+    Add more agents or your own API keys.
+  </Card>
+  <Card title="How POPPER keeps your code safe" icon="shield-halved" href="/get-started/how-popper-keeps-code-safe">
+    What POPPER can and can't do with your code.
+  </Card>
+</CardGroup>

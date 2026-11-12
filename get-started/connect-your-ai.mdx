@@ -1,0 +1,74 @@
+---
+title: "Connect your AI"
+description: "Use the AI coding tools you already pay for, or your own API keys."
+icon: "plug"
+---
+
+POPPER doesn't bring its own AI. It runs your reviews with the tools you're already signed in to on this Mac. That's why you never pay per review.
+
+## Agents you can use
+
+Claude Code, Codex, Grok, Cursor, OpenCode, AntiGravity, Pi, Muse, OMP, Hermes, OpenClaw.
+
+Prefer API keys? Drop them in. You get the same unlimited reviews.
+
+## Add an agent you're signed in to
+
+<Steps>
+  <Step title="Open Providers">
+    Open **Settings**, then **Providers**.
+  </Step>
+  <Step title="Add the agent">
+    Click **Add provider** and pick your agent from the list.
+  </Step>
+  <Step title="Check that it's signed in">
+    Pick the agent in the list. POPPER uses the agent's own sign-in, so it shows **Signed in** or **Signed out**.
+
+    Signed out? Sign in with the agent's own app, then come back. The status updates by itself.
+  </Step>
+</Steps>
+
+<Tip>
+Claude Code isn't signed in? Open a terminal, type `claude`, and sign in. For Codex, run `codex login`.
+</Tip>
+
+## See how much of your plan is left
+
+Each agent shows a **Usage** card at the top of its page. It tells you which account POPPER will use and how much of its limit is left.
+
+The list shows a pill next to each agent:
+
+| Pill | What it means |
+|---|---|
+| **N% left** | You have room for more reviews. |
+| **Running low** | You've used 80% or more of a limit. |
+| **Limit reached** | This agent can't take more work until its limit resets. |
+
+Click **Refresh** on the card to read the numbers again.
+
+## Use your own API key
+
+Use your own key from a model provider, a gateway like OpenRouter, Vercel or LiteLLM, or any OpenAI- or Anthropic-compatible server.
+
+<Steps>
+  <Step title="Add an API key provider">
+    In **Settings**, then **Providers**, click **Add provider** and choose **API key**.
+  </Step>
+  <Step title="Choose the service">
+    Pick the service the key comes from. For your own server, enter its address in **Base URL**.
+  </Step>
+  <Step title="Paste the key">
+    Paste the key and click **Save key**. It's stored encrypted on this Mac and never shown again. You only see its last 4 characters.
+  </Step>
+  <Step title="Pick a model">
+    POPPER loads the models the key can use. If the server doesn't list them, type the model ID.
+  </Step>
+</Steps>
+
+### Backup keys
+
+You can add up to 4 backup keys with **Add backup key**. If your main key runs out, POPPER tries your backups next. Use **Make primary** to swap which key goes first.
+
+## When an agent hits its limit
+
+If your agent hits its plan limit during a review, the review pauses. You can wait for the limit to reset, or switch to another agent and keep going.
