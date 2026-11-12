@@ -89,6 +89,39 @@
               "popfood/accounts-and-emails",
               "popfood/permissions"
             ]
+          },
+          {
+            "group": "GitHub",
+            "icon": "github",
+            "pages": [
+              "github/install-the-app",
+              "github/pr-reviews"
+            ]
+          },
+          {
+            "group": "Phone",
+            "icon": "mobile-screen",
+            "pages": [
+              "phone/use-your-phone"
+            ]
+          },
+          {
+            "group": "Account and settings",
+            "icon": "user-gear",
+            "pages": [
+              "account/sign-in",
+              "account/settings",
+              "account/your-data"
+            ]
+          },
+          {
+            "group": "Help",
+            "icon": "life-ring",
+            "pages": [
+              "help/troubleshooting",
+              "help/faq",
+              "help/get-help"
+            ]
           }
         ]
       }

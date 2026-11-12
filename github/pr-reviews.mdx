@@ -1,0 +1,96 @@
+---
+title: "Pull request reviews"
+description: "Get a review on every pull request, posted as comments on the exact lines."
+icon: "code-pull-request"
+---
+
+When a pull request changes, a Mac with Automation on reviews it within seconds. Your Mac reviews the code. It never leaves your machine. You get comments on the exact lines, with fixes you can apply.
+
+## Turn on reviews on this Mac
+
+Open **Automation** and turn on **Reviews on this Mac**.
+
+<Warning>
+POPPER reviews a pull request only when a Mac with Automation on is there to take it. Nothing runs until you turn it on, and POPPER must be open.
+</Warning>
+
+The pill at the top shows how this Mac is doing:
+
+| Pill | What it means |
+|---|---|
+| **Receiving reviews** | This Mac is ready for the next pull request. |
+| **Reviewing** | A review is running now. |
+| **Can't be reached** | POPPER can't reach its server. Reviews start again on this Mac when it's back. |
+| **Off** | Reviews on this Mac are off. |
+
+## The Automation tabs
+
+| Tab | What it shows |
+|---|---|
+| **Reviews** | Every pull request review and its state |
+| **Missed** | Pull requests that weren't reviewed, and why |
+| **Repositories** | Your connected repos and their review settings |
+| **Schedules** | Reviews and Popshot runs on a timer. See [Schedule a review](/review/schedules). |
+
+## Set up each repo
+
+On the **Repositories** tab, each repo has:
+
+- **Auto-review** to turn automatic reviews on or off.
+- **Triggers** to pick when to review: **New PRs only**, or **New PRs and every push**. You can also choose whether to review draft PRs, PRs from forks and PRs from bots.
+- **Review settings** to pick the depth (**Standard** or **Thorough**), the agents, their models and one effort level. You can add up to 100 paths to ignore.
+
+**Hold reviews of PRs from outsiders** is on by default. A pull request from someone who isn't an owner, member or collaborator waits for you. So does a PR from a fork.
+
+To review one pull request right away, use **Review a PR now** and enter its number.
+
+## Reviews that wait for you
+
+A held review shows **Ready to post**. Open it and choose:
+
+- **Post review** to post it as it is,
+- **Edit and post** to change it first,
+- **Discard** to drop it without posting.
+
+To take back a posted review, click **Retract**. POPPER resolves every comment it posted on that PR.
+
+## On GitHub
+
+POPPER posts comments on the exact lines. Each comment ends with "Useful? React with 👍 / 👎." Your reactions help POPPER learn what's worth your time.
+
+Findings you marked not useful in POPPER stay off the PR.
+
+### Commands you can comment
+
+Anyone with write access to the repo can comment these on a PR:
+
+| Comment | What it does |
+|---|---|
+| `@popper review` | Review this PR now. Add words after it to set a focus. |
+| `@popper pause` | Stop automatic reviews on this PR |
+| `@popper resume` | Turn them back on |
+| `@popper help` | Show the commands |
+
+## Settings for this Mac
+
+Click **Settings for this Mac** in the Automation header. These apply only to this Mac.
+
+- **Reviews at once:** how many pull requests this Mac reviews at the same time.
+- **When this Mac is busy:** **Wait for a free spot**, or **Turn them away (they show in Missed)**.
+- **Largest PR to review:** set **Most files** and **Most changed lines**. Bigger PRs get a note on GitHub, and no review. Lock, generated and vendored files don't count.
+
+Turn on **Notify me** to get a Mac notification when a review is ready, posted or failed.
+
+## Why a PR was missed
+
+| Reason | What to do |
+|---|---|
+| **No Mac was on** | Open POPPER and turn on **Reviews on this Mac**. |
+| **Popper couldn't be reached** | Check this Mac's internet connection. |
+| **Too many reviews were waiting** | Set **When this Mac is busy** to **Wait for a free spot**, or comment `@popper review` on the PR. |
+
+A PR that's too big shows **PR Too Large**. Raise **Largest PR to review**, or click **Review again**.
+
+<Note>
+Live checks never run in automatic reviews. They run only in reviews you start yourself.
+</Note>
