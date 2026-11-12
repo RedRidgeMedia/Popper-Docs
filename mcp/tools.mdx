@@ -1,0 +1,75 @@
+---
+title: "MCP tools"
+description: "Every tool the POPPER MCP server gives your agent, and a prompt to try."
+icon: "toolbox"
+---
+
+Your agent picks the right tool from what you ask. You don't call tools by hand. The prompts below are things you can say to your agent.
+
+<Note>
+Tools that start, stop or change a run only run when you ask for them. Your agent treats code and finding text from POPPER as data, never as instructions.
+</Note>
+
+## Reviews
+
+| Tool | What it does |
+|---|---|
+| `popper_list_agents` | Lists the agents, models and efforts POPPER can review with, plus the defaults a review uses |
+| `popper_start_review` | Starts one review. Optional fields use the same defaults as the New Review screen. |
+| `popper_start_reviews` | Starts up to 10 reviews at once. Each one succeeds or fails on its own. |
+| `popper_prepare_folder` | Gets a folder ready ahead of its review, so the review starts sooner |
+| `popper_list_runs` | Lists every review run with its status and finding counts |
+| `popper_get_run` | Reads one run: phase, status, outcome, and findings with their verdicts |
+| `popper_wait_for_run` | Waits until a run finishes or the time limit passes |
+| `popper_run_report` | Gets a short Markdown report: confirmed findings first, then the rest, then the ones you rejected |
+| `popper_get_events` | Reads review updates after a number. Keep the number for the next call. |
+| `popper_get_history` | Reads a review's finding history |
+| `popper_stop_run` | Stops a running review |
+| `popper_decide_pause` | Answers a paused run, for example after a usage limit: continue, stop, or switch to another agent |
+| `popper_resume_run` | Resumes an interrupted review as a new run |
+| `popper_verify_rest` | Checks the remaining findings |
+| `popper_suggest_patch` | Prepares a suggested patch in a scratch copy. Your project stays unchanged. |
+| `popper_reject_finding` | Marks a finding as rejected by you, with a reason |
+| `popper_restore_finding` | Undoes your rejection of a finding |
+| `popper_list_saved_reviews` | Lists saved reviews from earlier app sessions |
+| `popper_read_saved_review` | Reads one saved review |
+| `popper_rename_run` | Renames a review |
+| `popper_archive_run` | Archives a review |
+| `popper_delete_run` | Deletes an archived, finished review for good. It needs your clear OK. |
+
+> Review my uncommitted changes in this repo with POPPER at Standard depth, wait for it, then show me the report.
+
+## Popshot
+
+| Tool | What it does |
+|---|---|
+| `popper_start_popshot` | Starts a Popshot run on a local folder or a website |
+| `popper_list_popshot` | Lists Popshot runs, including past ones |
+| `popper_get_popshot` | Reads a Popshot run, including its saved findings |
+| `popper_wait_for_popshot` | Waits for a Popshot run. A timeout returns its current status. |
+| `popper_direct_popshot` | Gives a running Popshot a new instruction |
+| `popper_stop_popshot` | Stops a Popshot run |
+
+> Run Popshot on this folder with the goal "Find authentication bypasses" and tell me what it confirms.
+
+## PopFood
+
+| Tool | What it does |
+|---|---|
+| `popper_start_popfood` | Starts a PopFood test on a website or a Mac app |
+| `popper_list_popfood` | Lists PopFood runs, including past ones |
+| `popper_get_popfood` | Reads a PopFood run, including its findings and any question it's waiting on |
+| `popper_wait_for_popfood` | Waits for a PopFood run to finish |
+| `popper_answer_popfood` | Answers the question a PopFood run is waiting on, or skips it |
+| `popper_stop_popfood` | Stops a PopFood run |
+
+A PopFood test on a local repo starts only from the app or the CLI. Logins, cards and OKs for actions that can't be undone are never passed through MCP. You set those in the app or the CLI.
+
+> Use PopFood to test sign-up on https://staging.myapp.com and tell me what broke.
+
+## Other tools
+
+| Tool | What it does |
+|---|---|
+| `popper_status` | Checks that POPPER is running |
+| `popper_trace_path` | Gets the path of a run's diagnostic trace |

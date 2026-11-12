@@ -1,0 +1,65 @@
+---
+title: "Add POPPER to your agent"
+description: "Install the POPPER MCP server into your coding agents from Settings."
+icon: "plug-circle-plus"
+---
+
+The POPPER MCP server lets your coding agent start reviews, wait for them and read findings for you. MCP is the standard way coding agents talk to other tools. The server comes with the app.
+
+## Install from Settings
+
+<Steps>
+  <Step title="Open Install MCP">
+    In POPPER, open **Settings** and click **Install MCP** at the top.
+  </Step>
+  <Step title="Choose your agents">
+    POPPER marks the agents it found on this Mac as **Detected**. Tick the ones you use.
+  </Step>
+  <Step title="Apply">
+    Click **Apply**. You'll see "Done. Restart the agents you changed."
+  </Step>
+  <Step title="Restart your agents">
+    Quit and reopen each agent you picked. POPPER's tools show up in it.
+  </Step>
+</Steps>
+
+## Agents it can install into
+
+| Agent | ID for the CLI |
+|---|---|
+| Claude Code | `claude-code` |
+| Codex | `codex` |
+| Grok | `grok` |
+| Cursor | `cursor` |
+| OpenCode | `opencode` |
+| AntiGravity | `antigravity` |
+| OMP (oh-my-pi) | `oh-my-pi` |
+| Gemini CLI | `gemini-cli` |
+| Kimi | `kimi` |
+| Kilo | `kilo` |
+
+## What each status means
+
+| Status | What it means |
+|---|---|
+| **Installed** | POPPER is set up in this agent. |
+| **Not installed** | It isn't set up yet. |
+| **Update available** | The setup is from an older copy of the app. Click **Update**. |
+| **Can't read config** | The agent's config file isn't valid JSON, so POPPER left it alone. Fix the file, then try again. |
+
+POPPER keeps a one-time backup of each config file before it changes it.
+
+## Install from the terminal
+
+```bash
+popper mcp install                     # every agent POPPER finds
+popper mcp install --agent claude-code # just one, repeat for more
+popper mcp status                      # where it's installed
+popper mcp remove --agent codex        # take it out
+```
+
+## Keep POPPER open
+
+Your agent talks to the POPPER app on your Mac. Keep POPPER open while your agent uses it.
+
+Next: [MCP tools](/mcp/tools).

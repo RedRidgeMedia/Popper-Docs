@@ -1,0 +1,128 @@
+---
+title: "CLI commands"
+description: "Every popper command and flag, with examples."
+icon: "rectangle-terminal"
+---
+
+Every command takes two common flags:
+
+| Flag | What it does |
+|---|---|
+| `--json` | Prints one JSON document on stdout. Good for scripts and agents. |
+| `--no-start` | Never starts POPPER. Exits with code 3 if it isn't running. |
+
+Progress goes to stderr, so you can pipe the result.
+
+## Start a review
+
+```bash
+popper review <target> --agent <agent> [flags]
+```
+
+`popper run` does the same thing.
+
+The target is a folder path, `owner/repo`, `owner/repo@ref` or `owner/repo#123` for a pull request.
+
+| Flag | What it does |
+|---|---|
+| `--agent` | The review agent, as `provider[:model[:effort]]`. See `popper agents`. |
+| `--validate-agent` | The validate agent, same format. Defaults to `--agent`. |
+| `--depth` | `quick`, `standard`, `thorough`, `deep` or `pentest` |
+| `--mode` | `parallel` or `single` |
+| `--focus` | What the review should focus on, in plain words |
+| `--wait` | Waits for the run and prints its report |
+| `--timeout` | Seconds `--wait` waits. Defaults to 1800. |
+| `--fail-on` | With `--wait`, exits 5 when a confirmed finding has this severity or higher (`critical`, `high`, `medium` or `low`), or a finding couldn't be checked |
+
+<CodeGroup>
+```bash Folder
+popper review ~/code/my-app --agent claude --wait
+```
+
+```bash Pull request
+popper review owner/repo#123 --agent codex --depth thorough --focus "Review security boundaries" --wait
+```
+
+```bash CI gate
+popper review ~/code/my-app --agent claude --wait --fail-on high --json
+```
+</CodeGroup>
+
+## Start a Popshot run
+
+```bash
+popper popshot <target> --agent <agent> --objective "<goal>" [flags]
+```
+
+The target is a local folder or a website address (`https://...`).
+
+| Flag | What it does |
+|---|---|
+| `--objective` | What counts as a win, such as "Find authentication bypasses" |
+| `--agent` | The agent, as `provider[:model[:effort]]` |
+| `--check-model` | A second model that checks high findings on its own |
+| `--max-ticks` | How many turns the run may spend |
+| `--wait` | Waits for the run and prints its findings |
+| `--timeout` | Seconds `--wait` waits. Defaults to 10800. |
+
+```bash
+popper popshot https://staging.example.com --agent claude --objective "Find authentication bypasses" --wait
+```
+
+## Read runs
+
+| Command | What it does |
+|---|---|
+| `popper runs` | Lists runs |
+| `popper show <runId>` | Shows one run with its findings |
+| `popper wait <runId>` | Waits for a run to finish. `--timeout` defaults to 1800 seconds. |
+| `popper report <runId>` | Prints the run report. `--format md` or `--format json`. |
+| `popper history <runId>` | Reads a review's finding history |
+| `popper events <runId> --since <n>` | Reads review updates after an event number |
+| `popper popshots` | Lists Popshot runs |
+| `popper popshot-show <runId>` | Shows a Popshot run and its findings |
+| `popper saved` | Lists saved reviews from earlier app sessions. `--limit` shows at most that many. |
+| `popper saved show <runId>` | Reads one saved review |
+| `popper agents` | Lists agents, models, efforts, and which are on |
+
+## Act on runs
+
+| Command | What it does |
+|---|---|
+| `popper stop <runId>` | Stops a run. Works for reviews, Popshot and PopFood. |
+| `popper reject <runId> <findingId> --reason "<why>"` | Rejects a finding, with a reason |
+| `popper restore <runId> <findingId>` | Undoes your rejection of a finding |
+| `popper suggest-patch <runId> <findingId>` | Prepares a patch in a scratch copy |
+| `popper verify-rest <runId>` | Checks the remaining findings |
+| `popper resume <runId>` | Resumes an interrupted review as a new run |
+| `popper decide <pauseEventId> <decisionJson>` | Answers a paused run |
+| `popper popshot-direct <runId> <instruction>` | Gives a running Popshot a new instruction |
+| `popper rename <runId> <name>` | Renames a review |
+| `popper archive <runId>` | Archives a finished review |
+| `popper delete <runId> --yes` | Deletes an archived, finished review for good |
+| `popper prepare <path>` | Gets a folder ready ahead of its review, so the review starts sooner |
+
+## Set up and check
+
+| Command | What it does |
+|---|---|
+| `popper app` | Opens the POPPER window, and starts POPPER if needed |
+| `popper doctor` | Checks the app, your agents and your `PATH` |
+| `popper mcp install` | Adds the POPPER MCP server to your agents |
+| `popper mcp remove` | Removes it |
+| `popper mcp status` | Shows where it's installed |
+| `popper trace <runId>` | Prints the path of a run's diagnostic trace |
+
+For PopFood, see [PopFood commands](/cli/popfood-commands).
+
+## Exit codes
+
+| Code | Meaning |
+|---|---|
+| `0` | It worked |
+| `1` | The command was typed wrong |
+| `2` | The run failed |
+| `3` | POPPER isn't running (with `--no-start`) |
+| `4` | `--wait` timed out. The run keeps going. |
+| `5` | `--fail-on` found a finding at that severity |
+| `130` | You pressed Ctrl-C |

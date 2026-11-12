@@ -1,0 +1,57 @@
+---
+title: "Install the CLI"
+description: "Add the popper command to your terminal from POPPER's Settings."
+icon: "terminal"
+---
+
+The `popper` command lets you start reviews, wait for them and read findings from a terminal. It comes with the app, so there's nothing extra to download.
+
+## Install
+
+<Steps>
+  <Step title="Open Settings">
+    In POPPER, open **Settings**.
+  </Step>
+  <Step title="Click Install CLI">
+    Click **Install CLI** at the top of Settings, then **Install**.
+  </Step>
+  <Step title="Open a new terminal">
+    You'll see "Installed. Open a new terminal and run popper --help." Do that.
+  </Step>
+</Steps>
+
+```bash
+popper --help
+```
+
+The command lives at `~/.local/bin/popper`. The **Shell PATH** row tells you if that folder is on your terminal's path. If it isn't, add `~/.local/bin` to your `PATH`.
+
+<Note>
+Another `popper` command already at that path? POPPER leaves it untouched and shows **Name taken**.
+</Note>
+
+## Update
+
+After POPPER updates, the dialog may show **Update available**. Click **Update** so the command points at the new app.
+
+## Check your setup
+
+```bash
+popper doctor
+```
+
+`popper doctor` checks the app, your agents and your `PATH`.
+
+## The menu
+
+Run plain `popper` in a terminal to open a menu. Use the arrow keys to move, Enter to pick and Esc to go back.
+
+Leave a field out of `popper review` or `popper popshot` and it asks for it, step by step.
+
+## The app starts when you need it
+
+The first command starts POPPER if it isn't running. Add `--no-start` to any command to skip that. It then exits with code 3 if POPPER isn't running.
+
+To open the POPPER window from a terminal, run `popper app`.
+
+Next: [CLI commands](/cli/commands).

@@ -124,6 +124,29 @@
             ]
           }
         ]
+      },
+      {
+        "tab": "CLI and MCP",
+        "groups": [
+          {
+            "group": "CLI",
+            "icon": "terminal",
+            "pages": [
+              "cli/install",
+              "cli/commands",
+              "cli/popfood-commands"
+            ]
+          },
+          {
+            "group": "MCP",
+            "icon": "plug",
+            "pages": [
+              "mcp/install",
+              "mcp/tools",
+              "mcp/agent-skill"
+            ]
+          }
+        ]
       }
     ]
   },
