@@ -4,7 +4,7 @@ description: "Let Popshot write fixes and prove them on a new git branch."
 icon: "code-branch"
 ---
 
-Popshot can do more than find holes. It can write a fix for each real one, then prove the fix works.
+Popshot can do more than find holes. It can suggest fixes, and try them on a new git branch.
 
 ## Pick a fix option before you start
 
@@ -18,20 +18,16 @@ On the Popshot form, set **Fixes** to one of these:
 
 Website runs never fix code. Fixes work for **Code** and **Running app** targets.
 
-## How a fix gets proved
+## Which findings get a fix
 
-With **Fix on a branch**, Popshot:
+Not every confirmed bug gets a fix. Popshot tries up to 20 fixes, only for confirmed bugs it can check again. A bug it can't check again gets no fix.
 
-1. writes a fix for each real finding, highest risk first, up to 20,
-2. applies it in a copy of your folder, on the new branch,
-3. runs the same scan again.
+## What you see
 
-The fix counts as proved only if that finding went away and nothing new showed up.
-
-| What you see | What it means |
+| On the finding | What it means |
 |---|---|
-| **Fix checked on a branch** | The fix worked in the re-run. |
-| **Fix not proved** | The re-run didn't show the finding gone, so the fix wasn't kept. |
+| **Fix checked on a branch** | POPPER checked the fix, and the bug is gone. The fix is on the branch. |
+| **Fix not proved** | POPPER couldn't show the bug is gone, so the fix isn't on the branch. |
 
 The report lists fixes under **Closed by re-run** and **Suggested fixes**.
 
