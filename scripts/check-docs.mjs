@@ -7,13 +7,13 @@ const ROOT = join(fileURLToPath(new URL(".", import.meta.url)), "..");
 const SKIP_DIRS = new Set([".git", ".omc", "node_modules", ".mintlify"]);
 const BRAND_BLUE = "#4c8dff";
 
-// Copied from gawblin apps/desktop/tests/user-copy-words.test.tsx:23 and :26.
+// Kept identical to the POPPER app's own user-copy test, so docs and app ban the same words.
 const banned =
   /\b(jury|juries|lens|lenses|ballots?|quorum|repanel|red ?team|redteam|batter(?:y|ies)|hunters?|rubric|checklists?|best[- ]practices?|rule files?|team rules?|popper-rules|alibaba|kodus|agent-call budget|sweeps?|tiers?|lanes?)\b/i;
 const automationBanned =
   /\b(relays?|rings?|ringing|rung|receivers?|leases?|sockets?|doorbells?|heartbeats?|claim(?:s|ed)?|drain(?:s|ed)?|presence)\b/i;
 
-// gawblin brand/BRAND-VOICE.md:136. A trailing \w* also catches inflections (unlocks, leveraged).
+// The brand voice's banned words. A trailing \w* also catches inflections (unlocks, leveraged).
 const BRAND_BANNED = [
   "AI-powered", "revolutionize", "supercharge", "unlock", "seamless", "leverage",
   "game-changer", "next-generation", "industry-leading", "cutting-edge", "empower",
@@ -24,7 +24,7 @@ const brandBanned = new RegExp(
   "i",
 );
 
-// gawblin brand/BRAND-VOICE.md:55 (plan D6).
+// The brand voice's agent order.
 export const AGENT_ORDER = [
   "Claude Code", "Codex", "Grok", "Cursor", "OpenCode", "AntiGravity",
   "Pi", "Muse", "OMP", "Hermes", "OpenClaw",
@@ -112,7 +112,6 @@ export function navPages(docsJson) {
   return pages;
 }
 
-/** files: map of repo-relative path -> text, for every .mdx file. */
 export function checkNav(docsJson, files) {
   const failures = [];
   const pages = navPages(docsJson);
