@@ -62,14 +62,14 @@ Pick the agent, its model and its effort:
 | Option | What it allows |
 |---|---|
 | **Scan with tools** | Security scanners read your code on this Mac. |
-| **Reach the internet** | Checks your packages for known security holes. |
-| **Fixes** | **No fixes**, **Suggest fixes** or **Fix on a branch**. See [Prove a fix](/popshot/prove-a-fix). |
+| **Reach the internet** | For **Code** and **Running app**, it checks your packages for known security holes. For a **Website**, it's always on, because a website run needs it. |
+| **Fixes** | **No fixes**, **Suggest fixes** or **Fix on a branch**. Only **Code** and **Running app** show this choice. See [Prove a fix](/popshot/prove-a-fix). |
 
 ## 5. Read the notice and start
 
 Before you start, POPPER lists exactly what this run will do in plain words. For example: "Read the files in this folder. It never changes them." Check the list, then click **Start Popshot**.
 
-If another run is still going, POPPER warns you that your computer may slow down. Click **Start anyway** to go ahead.
+If two or more Popshot runs are already going, POPPER warns you that your computer may slow down. Click **Start anyway** to go ahead.
 
 <Tip>
 Want it to run every night? Click **Schedule** and pick a time. See [Schedule a review](/review/schedules).
@@ -84,4 +84,9 @@ While a run is going, you can send it a note from the run screen. Pick the kind 
 | **Steer** | A new instruction for the rest of the run |
 | **Fact** | Something true about your app, like "admin needs SSO" |
 | **Lead** | Something to check, like "the admin route" |
-| **Correction** | Something the result got wrong, like "that guard is on main" |
+
+After a run ends, the same box adds **Correction**: something the result got wrong, like "that guard is on main".
+
+<Note>
+Sending a note to a run that has ended runs it again, on your AI account.
+</Note>

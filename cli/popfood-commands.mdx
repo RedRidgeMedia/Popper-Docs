@@ -28,7 +28,7 @@ The target is a website (`https://...`), a Mac app name, a local folder, or a ph
 | `--allow-irreversible` | Lets PopFood do things that can't be undone | off |
 | `--no-ask` | Don't stop to ask you questions | off |
 | `--wait` | Waits for the test and prints the report | off |
-| `--timeout` | Seconds `--wait` waits | 1800 |
+| `--timeout` | Seconds `--wait` waits | The depth's time limit plus 5 minutes: 1200 for `quick`, 3000 for `thorough`, 7500 for `every-inch` |
 
 ```bash
 popper popfood https://staging.myapp.com --focus "Sign up, then buy the Pro plan" --account agent-email --payment stripe-success --wait
@@ -66,7 +66,7 @@ Delete the login file after you use it.
 popper popfood-emails remove <address>
 ```
 
-Removes a saved email and its inbox.
+Removes a saved email and tries to delete its inbox. If the inbox couldn't be deleted, you'll see "Email removed; the inbox may still exist."
 
 ## From the menu
 

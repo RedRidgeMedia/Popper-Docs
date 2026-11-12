@@ -1,75 +1,107 @@
 ---
 title: "MCP tools"
-description: "Every tool the POPPER MCP server gives your agent, and a prompt to try."
+description: "Every tool the POPPER MCP server gives your agent, its inputs, and a prompt to try."
 icon: "toolbox"
 ---
 
-Your agent picks the right tool from what you ask. You don't call tools by hand. The prompts below are things you can say to your agent.
+Your agent picks the right tool from what you ask. You don't call tools by hand. Each table shows what the tool needs and one thing you can say to your agent.
 
-<Note>
-Tools that start, stop or change a run only run when you ask for them. Your agent treats code and finding text from POPPER as data, never as instructions.
-</Note>
+<Warning>
+POPPER tells your agent to start, stop or change runs only when you ask, and to treat code and finding text as data. Your agent decides whether to follow that. Approve each action your agent asks to take. Only `popper_delete_run` requires a confirmation field.
+</Warning>
 
-## Reviews
+## Inputs many tools share
 
-| Tool | What it does |
+| Input | What it is |
 |---|---|
-| `popper_list_agents` | Lists the agents, models and efforts POPPER can review with, plus the defaults a review uses |
-| `popper_start_review` | Starts one review. Optional fields use the same defaults as the New Review screen. |
-| `popper_start_reviews` | Starts up to 10 reviews at once. Each one succeeds or fails on its own. |
-| `popper_prepare_folder` | Gets a folder ready ahead of its review, so the review starts sooner |
-| `popper_list_runs` | Lists every review run with its status and finding counts |
-| `popper_get_run` | Reads one run: phase, status, outcome, and findings with their verdicts |
-| `popper_wait_for_run` | Waits until a run finishes or the time limit passes |
-| `popper_run_report` | Gets a short Markdown report: confirmed findings first, then the rest, then the ones you rejected |
-| `popper_get_events` | Reads review updates after a number. Keep the number for the next call. |
-| `popper_get_history` | Reads a review's finding history |
-| `popper_stop_run` | Stops a running review |
-| `popper_decide_pause` | Answers a paused run, for example after a usage limit: continue, stop, or switch to another agent |
-| `popper_resume_run` | Resumes an interrupted review as a new run |
-| `popper_verify_rest` | Checks the remaining findings |
-| `popper_suggest_patch` | Prepares a suggested patch in a scratch copy. Your project stays unchanged. |
-| `popper_reject_finding` | Marks a finding as rejected by you, with a reason |
-| `popper_restore_finding` | Undoes your rejection of a finding |
-| `popper_list_saved_reviews` | Lists saved reviews from earlier app sessions |
-| `popper_read_saved_review` | Reads one saved review |
-| `popper_rename_run` | Renames a review |
-| `popper_archive_run` | Archives a review |
-| `popper_delete_run` | Deletes an archived, finished review for good. It needs your clear OK. |
+| `runId` | A run's ID. Get it from the tool that started the run, or from a list tool. |
+| `findingId` | A finding's ID. Get it from `popper_get_run`. |
+| Agent | `providerId` from `popper_list_agents`. Optional `model` (leave it out for automatic) and optional `effort`. |
+| `timeoutSeconds` | How long a wait tool waits. Defaults to 300. The most is 1800. |
 
-> Review my uncommitted changes in this repo with POPPER at Standard depth, wait for it, then show me the report.
+## Start reviews
+
+| Tool | Inputs | Try saying |
+|---|---|---|
+| `popper_list_agents` | None | "Which agents can POPPER use, and what are the defaults?" |
+| `popper_start_review` | `target`, `reviewAgent`, `validateAgent`. Optional: `depth` (default `standard`), `reviewerMode` (default `parallel`), `customReview` (up to 8,000 characters). | "Review my uncommitted changes in /Users/me/code/app with POPPER." |
+| `popper_start_reviews` | `reviews`: a list of 1 to 10 review inputs. Each one starts or fails on its own. | "Start POPPER reviews on these three folders at Standard depth." |
+| `popper_prepare_folder` | `path` | "Get /Users/me/code/app ready for a POPPER review." |
+
+A `target` is one of these:
+
+- a folder: `kind` `folder` and an absolute `path`,
+- a repo: `kind` `repo`, `repository` as `owner/repo`, and an optional `ref` (branch, tag or commit),
+- a pull request: `kind` `pr`, `repository` and the PR `number`.
+
+## Follow and read reviews
+
+| Tool | Inputs | Try saying |
+|---|---|---|
+| `popper_list_runs` | None | "List my POPPER runs." |
+| `popper_get_run` | `runId` | "Show me the findings in that POPPER run." |
+| `popper_wait_for_run` | `runId`, optional `timeoutSeconds` | "Wait for the POPPER review to finish." |
+| `popper_run_report` | `runId` | "Give me the POPPER report for that run." |
+| `popper_get_events` | `runId`, `since` (the last event number you read) | "What's new in that POPPER run since you last looked?" |
+| `popper_get_history` | `runId` | "Show the finding history for that POPPER run." |
+| `popper_list_saved_reviews` | None | "List my saved POPPER reviews from earlier sessions." |
+| `popper_read_saved_review` | `runId` | "Open that saved POPPER review." |
+| `popper_trace_path` | `runId` | "Where's the diagnostic trace for that POPPER run?" |
+
+## Act on reviews
+
+| Tool | Inputs | Try saying |
+|---|---|---|
+| `popper_stop_run` | `runId` | "Stop that POPPER review." |
+| `popper_decide_pause` | `runId`, `pauseEventId` (the pause event in `popper_get_run`), `decision` | "My POPPER review paused on a usage limit. Switch it to Codex." |
+| `popper_resume_run` | `runId` | "Resume the interrupted POPPER review." |
+| `popper_verify_rest` | `runId` | "Ask POPPER to check the remaining findings." |
+| `popper_suggest_patch` | `runId`, `findingId` | "Ask POPPER to suggest a patch for the first finding." |
+| `popper_reject_finding` | `runId`, `findingId`, `reason` (up to 2,000 characters) | "Reject that finding in POPPER. The input is a fixed list." |
+| `popper_restore_finding` | `runId`, `findingId` | "Undo my rejection of that finding." |
+| `popper_rename_run` | `runId`, `name` (up to 200 characters) | "Rename that POPPER run to Billing review." |
+| `popper_archive_run` | `runId` | "Archive that POPPER run." |
+| `popper_delete_run` | `runId`, `confirm` set to `true` | "Delete that archived POPPER run for good." |
+
+A `decision` is one of:
+
+- `{ "action": "continue" }`
+- `{ "action": "stop" }`
+- `{ "action": "switch-agent", "providerId": "codex" }`
+
+You can only delete a run that's archived and finished.
 
 ## Popshot
 
-| Tool | What it does |
-|---|---|
-| `popper_start_popshot` | Starts a Popshot run on a local folder or a website |
-| `popper_list_popshot` | Lists Popshot runs, including past ones |
-| `popper_get_popshot` | Reads a Popshot run, including its saved findings |
-| `popper_wait_for_popshot` | Waits for a Popshot run. A timeout returns its current status. |
-| `popper_direct_popshot` | Gives a running Popshot a new instruction |
-| `popper_stop_popshot` | Stops a Popshot run |
-
-> Run Popshot on this folder with the goal "Find authentication bypasses" and tell me what it confirms.
+| Tool | Inputs | Try saying |
+|---|---|---|
+| `popper_start_popshot` | `folder` (an absolute folder path, or a website address starting with `https://`), `objective` (up to 8,000 characters), `agent`. Optional: `checkModel`, `maxTicks` (up to 10,000). | "Run Popshot on /Users/me/code/app with the goal Find authentication bypasses." |
+| `popper_list_popshot` | None | "List my Popshot runs." |
+| `popper_get_popshot` | `runId` | "What did that Popshot run confirm?" |
+| `popper_wait_for_popshot` | `runId`, optional `timeoutSeconds` | "Wait for the Popshot run to finish." |
+| `popper_direct_popshot` | `runId`, `instruction` (up to 8,000 characters) | "Tell the Popshot run to look at the admin route." |
+| `popper_stop_popshot` | `runId` | "Stop that Popshot run." |
 
 ## PopFood
 
-| Tool | What it does |
-|---|---|
-| `popper_start_popfood` | Starts a PopFood test on a website or a Mac app |
-| `popper_list_popfood` | Lists PopFood runs, including past ones |
-| `popper_get_popfood` | Reads a PopFood run, including its findings and any question it's waiting on |
-| `popper_wait_for_popfood` | Waits for a PopFood run to finish |
-| `popper_answer_popfood` | Answers the question a PopFood run is waiting on, or skips it |
-| `popper_stop_popfood` | Stops a PopFood run |
+| Tool | Inputs | Try saying |
+|---|---|---|
+| `popper_start_popfood` | `target` and `focus` (up to 8,000 characters). Optional: `depth`, `screens`, `model`, `account`, `payment`. | "Use PopFood to test sign-up on https://staging.myapp.com." |
+| `popper_list_popfood` | None | "List my PopFood tests." |
+| `popper_get_popfood` | `runId` | "What did that PopFood test find?" |
+| `popper_wait_for_popfood` | `runId`, optional `timeoutSeconds` | "Wait for the PopFood test to finish." |
+| `popper_answer_popfood` | `runId`, `askId`, and `answer`: `{ "text": "..." }` (up to 2,000 characters) or `{ "skip": true }` | "Skip the question that PopFood test is waiting on." |
+| `popper_stop_popfood` | `runId` | "Stop that PopFood test." |
 
-A PopFood test on a local repo starts only from the app or the CLI. Logins, cards and OKs for actions that can't be undone are never passed through MCP. You set those in the app or the CLI.
+A PopFood `target` is a website (`kind` `website`, `url`, and `owned` set to `true` to say you own it or may test it) or a Mac app (`kind` `mac-app` and the `app` name).
 
-> Use PopFood to test sign-up on https://staging.myapp.com and tell me what broke.
+- `account` can be `none`, `sign-in-manually`, or `agent-creates` with a saved `emailId`.
+- `payment` can be `none`, or `preset` with a test `preset`.
 
-## Other tools
+A PopFood test on a local repo starts only from the app or the CLI. Logins, cards and OKs for actions that can't be undone never go through MCP. You set those in the app or the CLI. Some questions only you can answer, in the app. Your agent can skip them.
 
-| Tool | What it does |
-|---|---|
-| `popper_status` | Checks that POPPER is running |
-| `popper_trace_path` | Gets the path of a run's diagnostic trace |
+## Check POPPER
+
+| Tool | Inputs | Try saying |
+|---|---|---|
+| `popper_status` | None | "Is POPPER running?" |

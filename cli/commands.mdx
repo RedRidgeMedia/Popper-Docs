@@ -30,6 +30,7 @@ The target is a folder path, `owner/repo`, `owner/repo@ref` or `owner/repo#123` 
 | `--depth` | `quick`, `standard`, `thorough`, `deep` or `pentest` |
 | `--mode` | `parallel` or `single` |
 | `--focus` | What the review should focus on, in plain words |
+| `--comment-on-pr` | Saves the PR comment choice with the review. Results stay in POPPER. |
 | `--wait` | Waits for the run and prints its report |
 | `--timeout` | Seconds `--wait` waits. Defaults to 1800. |
 | `--fail-on` | With `--wait`, exits 5 when a confirmed finding has this severity or higher (`critical`, `high`, `medium` or `low`), or a finding couldn't be checked |
@@ -74,8 +75,8 @@ popper popshot https://staging.example.com --agent claude --objective "Find auth
 | Command | What it does |
 |---|---|
 | `popper runs` | Lists runs |
-| `popper show <runId>` | Shows one run with its findings |
-| `popper wait <runId>` | Waits for a run to finish. `--timeout` defaults to 1800 seconds. |
+| `popper show <runId>` | Shows one run with its findings. Takes `--fail-on` too. |
+| `popper wait <runId>` | Waits for a run to finish. `--timeout` defaults to 1800 seconds. Takes `--fail-on` too. |
 | `popper report <runId>` | Prints the run report. `--format md` or `--format json`. |
 | `popper history <runId>` | Reads a review's finding history |
 | `popper events <runId> --since <n>` | Reads review updates after an event number |
@@ -95,12 +96,22 @@ popper popshot https://staging.example.com --agent claude --objective "Find auth
 | `popper suggest-patch <runId> <findingId>` | Prepares a patch in a scratch copy |
 | `popper verify-rest <runId>` | Checks the remaining findings |
 | `popper resume <runId>` | Resumes an interrupted review as a new run |
-| `popper decide <pauseEventId> <decisionJson>` | Answers a paused run |
+| `popper decide <runId> <pauseEventId> <decisionJson>` | Answers a paused run. See [Answer a paused run](#answer-a-paused-run). |
 | `popper popshot-direct <runId> <instruction>` | Gives a running Popshot a new instruction |
 | `popper rename <runId> <name>` | Renames a review |
 | `popper archive <runId>` | Archives a finished review |
 | `popper delete <runId> --yes` | Deletes an archived, finished review for good |
 | `popper prepare <path>` | Gets a folder ready ahead of its review, so the review starts sooner |
+
+## Answer a paused run
+
+A review can pause, for example when its agent hits a usage limit. Find the pause event's ID with `popper events <runId> --since 0 --json`. Then answer with one of these:
+
+```bash
+popper decide <runId> <pauseEventId> '{"action":"continue"}'
+popper decide <runId> <pauseEventId> '{"action":"stop"}'
+popper decide <runId> <pauseEventId> '{"action":"switch-agent","providerId":"codex"}'
+```
 
 ## Set up and check
 
@@ -108,8 +119,8 @@ popper popshot https://staging.example.com --agent claude --objective "Find auth
 |---|---|
 | `popper app` | Opens the POPPER window, and starts POPPER if needed |
 | `popper doctor` | Checks the app, your agents and your `PATH` |
-| `popper mcp install` | Adds the POPPER MCP server to your agents |
-| `popper mcp remove` | Removes it |
+| `popper mcp install` | Adds the POPPER MCP server to your agents. `--agent <id>` picks one, and you can repeat it. With no `--agent`, it uses the agents it finds. |
+| `popper mcp remove` | Removes it. `--agent <id>` picks one. With no `--agent`, it removes it from every agent. |
 | `popper mcp status` | Shows where it's installed |
 | `popper trace <runId>` | Prints the path of a run's diagnostic trace |
 
