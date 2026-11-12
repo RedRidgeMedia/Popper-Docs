@@ -1,0 +1,48 @@
+---
+title: "Prove a fix"
+description: "Let Popshot write fixes and prove them on a new git branch."
+icon: "code-branch"
+---
+
+Popshot can do more than find holes. It can write a fix for each real one, then prove the fix works.
+
+## Pick a fix option before you start
+
+On the Popshot form, set **Fixes** to one of these:
+
+| Option | What happens |
+|---|---|
+| **No fixes** | Popshot only finds and checks. |
+| **Suggest fixes** | Popshot writes suggested fixes for you to read. Your files stay as is. |
+| **Fix on a branch** | Popshot tries each fix in a copy, on a new git branch named `popshot/` plus the run's ID. Your own files stay as is. |
+
+Website runs never fix code. Fixes work for **Code** and **Running app** targets.
+
+## How a fix gets proved
+
+With **Fix on a branch**, Popshot:
+
+1. writes a fix for each real finding, highest risk first, up to 20,
+2. applies it in a copy of your folder, on the new branch,
+3. runs the same scan again.
+
+The fix counts as proved only if that finding went away and nothing new showed up.
+
+| What you see | What it means |
+|---|---|
+| **Fix checked on a branch** | The fix worked in the re-run. |
+| **Fix not proved** | The re-run didn't show the finding gone, so the fix wasn't kept. |
+
+The report lists fixes under **Closed by re-run** and **Suggested fixes**.
+
+## Use the branch
+
+Your project folder and your current branch never change. The fixes live on the `popshot/` branch in your repo.
+
+1. Look at the branch in your git tool, or run `git log` on it.
+2. Read each change.
+3. Merge or cherry-pick what you want, then run your tests.
+
+<Note>
+Deleting the run removes Popshot's working copy. The branch stays in your repo until you delete it.
+</Note>

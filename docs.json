@@ -69,6 +69,26 @@
               "review/saved-reviews-and-exports",
               "review/schedules"
             ]
+          },
+          {
+            "group": "Popshot",
+            "icon": "crosshairs",
+            "pages": [
+              "popshot/overview",
+              "popshot/start-a-hunt",
+              "popshot/read-results",
+              "popshot/prove-a-fix"
+            ]
+          },
+          {
+            "group": "PopFood",
+            "icon": "computer-mouse",
+            "pages": [
+              "popfood/overview",
+              "popfood/start-a-run",
+              "popfood/accounts-and-emails",
+              "popfood/permissions"
+            ]
           }
         ]
       }

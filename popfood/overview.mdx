@@ -1,0 +1,42 @@
+---
+title: "What PopFood does"
+description: "PopFood clicks through your app like a real user and shows you what breaks."
+icon: "computer-mouse"
+---
+
+PopFood clicks through your app like a real user and shows you what breaks. It signs up, fills in forms, pays with test cards and reports every bug it can show you on screen.
+
+## What PopFood can test
+
+| Target | What you give it |
+|---|---|
+| **Website** | The page address, such as `https://staging.myapp.com` |
+| **Mac app** | The app's name as the Dock shows it, or the full path to the `.app` |
+| **Repo** | Your repo folder. PopFood starts the app for you. |
+| **Phone app** | An app on the iOS Simulator or the Android emulator |
+
+## Whose AI it uses
+
+PopFood runs on your own Claude login. Make sure Claude Code is signed in on this Mac. See [Connect your AI](/get-started/connect-your-ai).
+
+## What you get
+
+- A **Live view** of the screen while the test runs.
+- A **Shot Bank** of every screenshot it took.
+- A list of bugs, each with the steps to see it, what you expected, what happened, and before and after screenshots.
+- **Your report** at the end, in plain words, with a **Copy fix prompt** button for your AI coding agent.
+
+Each bug is checked again before it counts. Bugs show as **Confirmed**, **Checking** or **Disproved**, and each confirmed bug has a severity from **Low** to **Critical**.
+
+## The first run
+
+The first time you use PopFood, POPPER downloads its test tools. A **Downloading dependencies** card shows in the corner. You can keep working while it runs. It takes a few minutes the first time.
+
+<CardGroup cols={2}>
+  <Card title="Start a test" icon="play" href="/popfood/start-a-run">
+    Pick a target, say what to test, and start.
+  </Card>
+  <Card title="Mac permissions" icon="lock" href="/popfood/permissions">
+    Allow access to test your Mac apps.
+  </Card>
+</CardGroup>

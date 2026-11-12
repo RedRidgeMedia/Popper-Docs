@@ -1,0 +1,46 @@
+---
+title: "Accounts and emails"
+description: "Let PopFood sign up with its own email, or sign in with a test account."
+icon: "envelope"
+---
+
+Many apps need an account before you can test them. Under **Account needed?** on the PopFood form, pick one of three ways in.
+
+| Choice | What happens |
+|---|---|
+| **Agent creates an account** | PopFood signs up by itself. It gets its own inbox, so it can confirm the sign-up email itself. |
+| **Sign in manually** | A browser opens. You sign in once, then the test goes on. |
+| **Enter login now** | You type an email and a password. They're kept in memory for this test only and never saved. |
+
+## Give PopFood its own email
+
+With **Agent creates an account**, PopFood needs an email it can read.
+
+1. Under **Agent's email**, click **Get an AgentMail email**.
+2. POPPER makes a new address with its own inbox and picks it for this test.
+3. Next time, pick the same address from the list, or click **Get another**.
+
+## Enter a login
+
+With **Enter login now**, fill in:
+
+- **Who is this?**, such as "Admin",
+- **Email** and **Password**,
+- **2FA secret (optional)** if the account uses a one-time code app.
+
+Click **Add another account** to test with more than one user.
+
+## Saved emails
+
+Your saved emails show in **Account** and in **Settings**, then **PopFood**. Each one says where it's saved: **On your account** or **On this Mac**.
+
+### Remove a saved email
+
+1. Click the remove button next to the email.
+2. Confirm with **Remove email**.
+
+POPPER deletes the email's inbox too. The address won't be available for new tests.
+
+<Tip>
+From a terminal, `popper popfood-emails remove <address>` removes a saved email and its inbox.
+</Tip>

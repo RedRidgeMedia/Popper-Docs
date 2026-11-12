@@ -1,0 +1,87 @@
+---
+title: "Start a Popshot"
+description: "Pick a target and a goal, choose what Popshot may do, and start."
+icon: "play"
+---
+
+Click **Popshot** in the sidebar. You'll see **Start a Popshot**.
+
+## 1. Pick the target
+
+<Tabs>
+  <Tab title="Code">
+    Paste a folder path, such as `~/code/my-app`, or a repository link. Popshot reads the files and never changes them.
+  </Tab>
+  <Tab title="Website">
+    Paste the full address, such as `https://app.example.com`. Popshot sends test requests to that site and to no other site.
+
+    It sends at most 2 requests a second, and 200 in all. It reads up to 50 pages of the site.
+  </Tab>
+  <Tab title="Running app">
+    Paste your app's folder. Then fill in:
+
+    - **Start command**, such as `pnpm dev`
+    - **App address**, such as `http://127.0.0.1:3000`
+
+    Popshot starts your app in a copy of the folder, tests it at that address, and stops it when the run ends. Your own folder stays as it is.
+
+    The command uses the tools on your normal terminal path. If one is missing, you'll see "Could not find" and its name.
+  </Tab>
+</Tabs>
+
+<Warning>
+Only test websites and apps you own or have permission to test.
+</Warning>
+
+## 2. Set the goal
+
+Write what counts as a win in **Objective**. You can start from one of these:
+
+- Find authentication bypasses
+- Find payment tampering
+- Find data leaks across accounts
+- Find injection flaws
+- Find privilege escalation
+
+Any text works. Be specific about what scares you most.
+
+## 3. Pick the agent
+
+Pick the agent, its model and its effort:
+
+| Effort | What it means |
+|---|---|
+| **Standard** | The model's normal reasoning |
+| **High** | More reasoning on each turn |
+| **Maximum** | The most reasoning the model allows |
+
+**Second check** picks another model that checks high findings on its own. Leave it on **Auto** and POPPER picks the best other model from the same provider.
+
+## 4. Choose what Popshot may do
+
+| Option | What it allows |
+|---|---|
+| **Scan with tools** | Security scanners read your code on this Mac. |
+| **Reach the internet** | Checks your packages for known security holes. |
+| **Fixes** | **No fixes**, **Suggest fixes** or **Fix on a branch**. See [Prove a fix](/popshot/prove-a-fix). |
+
+## 5. Read the notice and start
+
+Before you start, POPPER lists exactly what this run will do in plain words. For example: "Read the files in this folder. It never changes them." Check the list, then click **Start Popshot**.
+
+If another run is still going, POPPER warns you that your computer may slow down. Click **Start anyway** to go ahead.
+
+<Tip>
+Want it to run every night? Click **Schedule** and pick a time. See [Schedule a review](/review/schedules).
+</Tip>
+
+## Give Popshot a new instruction
+
+While a run is going, you can send it a note from the run screen. Pick the kind of note first:
+
+| Kind | Use it for |
+|---|---|
+| **Steer** | A new instruction for the rest of the run |
+| **Fact** | Something true about your app, like "admin needs SSO" |
+| **Lead** | Something to check, like "the admin route" |
+| **Correction** | Something the result got wrong, like "that guard is on main" |
