@@ -1,12 +1,12 @@
 ---
 title: "CLI commands"
-description: "Every popper command and flag. PopFood commands have their own page."
+description: "Commands and flags for reviews, Popshot and setup. PopFood commands have their own page."
 icon: "rectangle-terminal"
 ---
 
 ## Common flags
 
-Every command below accepts these two flags. `popper mcp` alone is a group, so add `install`, `remove` or `status`.
+The subcommands below accept these two flags. `popper ui` is the exception, so run it with nothing after it. `popper mcp` alone is a group, so add `install`, `remove` or `status`.
 
 | Flag | What it does |
 |---|---|
@@ -15,7 +15,7 @@ Every command below accepts these two flags. `popper mcp` alone is a group, so a
 
 Use `popper --help` for help and `popper --version` for the version.
 
-A `runId` is a run's ID from `popper runs`. A `findingId` is a finding's ID from `popper show`.
+For a review, get the `runId` from `popper runs` and a `findingId` from `popper show`. For Popshot and PopFood run IDs, use `popper popshots` and `popper popfoods`.
 
 An agent value looks like `provider[:model[:effort]]`. Run `popper agents` for valid IDs. Effort is `low`, `standard`, `high` or `maximum`. Leave the model empty for automatic.
 
@@ -25,7 +25,7 @@ An agent value looks like `provider[:model[:effort]]`. Run `popper agents` for v
 
 Starts one review. `popper run` does the same.
 
-The target is a folder path, `owner/repo`, `owner/repo@ref` or `owner/repo#123`. Start a folder path with `./` or `/` if it looks like `owner/repo`.
+The target is a folder path, `owner/repo`, `owner/repo@ref` or `owner/repo#123`. Start a folder path with `./` or `/` if it looks like `owner/repo`. For a GitHub target, install the GitHub CLI (`gh`) on this Mac and sign in first.
 
 | Flag | What it does | Default |
 |---|---|---|
@@ -34,8 +34,8 @@ The target is a folder path, `owner/repo`, `owner/repo@ref` or `owner/repo#123`.
 | `--depth` | `fast`, `standard` or `thorough`. The older words `quick`, `deep` and `pentest` also work. | `standard` |
 | `--mode` | `parallel` or `single` | `parallel` |
 | `--focus` | What the review should focus on. | Empty |
-| `--comment-on-pr` | Posts findings on the PR, says the help text. The app screen says this choice alone doesn't post. | Off |
-| `--whole` | Reviews every file in a folder, not only uncommitted changes. | Off |
+| `--comment-on-pr` | Saves your comment choice with the review. Starting a review doesn't post to GitHub. To post reviews, set up [Automation](/github/pr-reviews). | Off |
+| `--whole` | Reviews eligible files in a folder, with or without Git changes. File exclusions and size limits still apply. | Off |
 | `--wait` | Waits and prints the report. | Off |
 | `--timeout` | Seconds `--wait` waits. | 1800 |
 | `--fail-on` | With `--wait` only. Takes `critical`, `high`, `medium` or `low`. | Off |
@@ -50,7 +50,7 @@ popper review ~/code/my-app --agent claude --wait --fail-on high --json
 
 ### How `--fail-on` counts
 
-POPPER exits with code 5 when a confirmed finding has your level or higher. A confirmed finding with no severity also counts. So does any withheld finding. Findings you rejected don't count.
+For a finished review, POPPER exits with code 5 when a finding meets your level. Confirmed and partly confirmed findings count. A confirmed finding with no severity also counts. So does any withheld finding. Findings you rejected don't count.
 
 ### `popper show <runId>`
 
@@ -86,12 +86,14 @@ Shows one run with its findings. `popper view` does the same. You can pass a fin
 
 ### `popper decide <runId> <pauseEventId> <decisionJson>`
 
-Answers a paused run. The decision is one of these:
+Answers a paused run. First, run `popper events <runId>`. Find the `run.paused` event and use its `eventId` as `pauseEventId`.
+
+Put your two IDs in `RUN_ID` and `PAUSE_EVENT_ID`. Then send one of these decisions:
 
 ```bash
-popper decide <runId> <pauseEventId> '{"action":"continue"}'
-popper decide <runId> <pauseEventId> '{"action":"stop"}'
-popper decide <runId> <pauseEventId> '{"action":"switch-agent","providerId":"codex"}'
+popper decide "$RUN_ID" "$PAUSE_EVENT_ID" '{"action":"continue"}'
+popper decide "$RUN_ID" "$PAUSE_EVENT_ID" '{"action":"stop"}'
+popper decide "$RUN_ID" "$PAUSE_EVENT_ID" '{"action":"switch-agent","providerId":"codex"}'
 ```
 
 ## Popshot

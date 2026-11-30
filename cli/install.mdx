@@ -42,10 +42,10 @@ It checks the connection to the app, the agents that are on, and your `PATH`.
 
 Run `popper` with nothing after it, or run `popper ui`, to open a menu in your terminal. This works only in a real terminal window.
 
-If you leave a field out of `popper review` or `popper popshot` in a terminal, it asks you for it.
+In an interactive terminal, `popper review` and `popper popshot` ask for a missing target or `--agent`. Popshot also asks for a missing `--objective`. With `--json`, you get a usage error instead.
 
 ## The app starts when you need it
 
-A command starts POPPER in the background if it isn't running. Add `--no-start` to stop that.
+Commands that need the app can start it in the background. `popper doctor` and the `popper mcp` commands run without starting it. Add `--no-start` to stop the app from starting.
 
 Next: [CLI commands](/cli/commands). Back to the [Introduction](/).
