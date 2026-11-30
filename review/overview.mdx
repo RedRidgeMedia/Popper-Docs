@@ -16,24 +16,28 @@ Review is the engine that reads your code and reports bugs. POPPER has two more 
 
 ## What you choose
 
-**A target.** Pick a folder, a repository or a pull request. For a folder, POPPER reviews your uncommitted changes by default. From the CLI or MCP, you can ask for every file instead.
+**A target.** Pick a folder, a repository or a pull request. A Git folder reviews your uncommitted changes by default. A folder without Git gets scanned. To scan eligible files regardless of changes, choose **Whole folder**. In the CLI, use `--whole`. In MCP, set `reviewScope` to `all`.
 
 **A depth.** Pick Fast, Standard or Thorough.
 
-**Two agents.** One agent reviews. One agent validates. Two different agents catch more.
+**Two agents.** One agent reviews. One agent validates. You can pick a different agent for each.
 
 **A focus, if you like.** Tell the review what to look at, in plain words.
 
 ## What you get back
 
-Every bug gets checked a second time before you see it. Each one comes with proof, a risk score from 0 to 100 and a fix. Reviews only read your code, so you decide what to apply.
+POPPER labels what it could verify. When available, a finding has evidence, a risk score from 0 to 100 and a suggested fix. Reviews only read your code, so you decide what to apply.
 
 You can reject a finding with a reason, and you can undo that later.
 
 ## Where your code goes
 
-POPPER runs on your Mac with your agents. POPPER never receives your repo, your API keys or your saved passwords.
+POPPER runs reviews on your Mac with your agents. Your agents handle your code under your own setup with their AI providers.
 
-POPPER does share some things. Your votes on findings go with each finding's text. A run's name, start time and bug count are shared too. When you vote, a few lines of code can go with your vote. You can turn that off in Settings, under Account, Telemetry.
+When you connect a POPPER account, POPPER can sync your run reports to it. A report can hold findings, code excerpts, evidence and fixes. It doesn't include a copy of your whole repository.
+
+When you mark a finding useful or not useful, POPPER sends feedback to your account. That's your vote, your note and the finding's text. A code snippet can go with them.
+
+To stop sending snippets with feedback, open **Settings**, then **Data & privacy**. Turn off **Include code snippets with feedback**. This switch doesn't stop run report sync.
 
 Next: [Popshot](/popshot/overview). Back to the [Introduction](/).
