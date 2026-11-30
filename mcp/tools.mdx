@@ -41,8 +41,8 @@ Many tool descriptions tell your agent to act only when you ask. Your agent deci
 | `depth` | No | Fast, Standard or Thorough. The tool says it defaults to Standard. Older depth words also work. |
 | `reviewerMode` | No | `parallel` or `single`. The tool says it defaults to `parallel`. |
 | `customReview` | No | What to focus on, up to 8,000 characters. |
-| `commentOnPr` | No | The tool says it posts findings on the PR. It defaults to `false`. |
-| `reviewScope` | No | Folders only. `all` reviews every file. By default, POPPER reviews uncommitted changes. |
+| `commentOnPr` | No | Defaults to `false`. Starting a review with it doesn't post to GitHub. To post reviews, set up [Automation](/github/pr-reviews). |
+| `reviewScope` | No | Folders only. `all` scans eligible files, with or without Git changes. By default, a Git folder reviews uncommitted changes. A folder without Git gets scanned. |
 
 If you leave out `depth`, `reviewerMode`, `customReview` or `commentOnPr`, POPPER uses its New Review defaults.
 
@@ -51,6 +51,8 @@ A `target` is one of these:
 - A folder: `kind` set to `folder`, and an absolute `path`.
 - A repository: `kind` set to `repo`, `repository` as `owner/name`, and an optional `ref`.
 - A pull request: `kind` set to `pr`, `repository` and `number`.
+
+For a repository or pull request, install the GitHub CLI (`gh`) on this Mac and sign in first.
 
 ## Follow and read reviews
 
@@ -72,7 +74,7 @@ A `target` is one of these:
 | Tool | Inputs | What it does |
 |---|---|---|
 | `popper_stop_run` | `runId` | Stops a running review. |
-| `popper_decide_pause` | `runId`, `pauseEventId` (the `run.paused` event ID from `popper_get_run`), `decision` | Answers a paused run. |
+| `popper_decide_pause` | `runId`, `pauseEventId`, `decision` | Answers a paused run. |
 | `popper_resume_run` | `runId` | Resumes an interrupted review as a new run. |
 | `popper_verify_rest` | `runId` | Checks the remaining findings. |
 | `popper_suggest_patch` | `runId`, `findingId` | Prepares a patch in a scratch copy. Your project stays unchanged. |
@@ -81,6 +83,8 @@ A `target` is one of these:
 | `popper_archive_run` | `runId` | Archives a review. |
 | `popper_rename_run` | `runId`, `name` (up to 200 characters) | Renames a review. |
 | `popper_delete_run` | `runId`, `confirm` (must be `true`) | Permanently deletes an archived, finished review. |
+
+To find `pauseEventId`, call `popper_get_events` with the run ID and `since` set to `0`. Use the `eventId` of the `run.paused` event.
 
 A `decision` is one of these:
 
@@ -106,7 +110,7 @@ For `popper_start_popshot`:
 - `agent` is an `AgentInput`.
 - `depth` is `low`, `standard`, `high` or `maximum`. If you leave it out, it follows the agent's effort.
 - `checkModel` is a model name.
-- `maxTicks` is a whole number up to 10,000.
+- `maxTicks` is a whole number from 1 to 10,000.
 
 ## PopFood
 
@@ -137,8 +141,8 @@ An `answer` is `{ "text": "..." }`, up to 2,000 characters, or `{ "skip": true }
 
 The `preset` values are `stripe-success`, `stripe-decline`, `stripe-3ds`, `chargebee-test` and `paypal-sandbox`.
 
-For `agent-email`, leave out `address` to make a new test inbox. Your agent should do that only when you ask.
+For `agent-email`, leave out `address` to reuse your newest saved test inbox. POPPER makes one if you have none. Your agent should do that only when you ask.
 
-A local repo run starts only from the app or the CLI. Logins, cards and OKs for actions you can't undo never go through MCP.
+A local repo run starts only from the app or the CLI. Login passwords and card numbers never go through MCP. Only you can OK a blocked action or give a site password, in POPPER.
 
 Back to the [Introduction](/).

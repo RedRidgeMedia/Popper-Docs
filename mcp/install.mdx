@@ -23,13 +23,15 @@ MCP is how a coding agent talks to other tools. POPPER's MCP server lets your ag
   </Step>
 </Steps>
 
-POPPER adds its tools and the `/popper` skill to each agent you pick.
+POPPER adds its tools to each agent you pick. It also adds the `/popper` skill if the agent has a skills folder. If you added your own `popper` skill, POPPER leaves it alone.
 
 <Warning>
 In your agent's MCP settings, the server is saved under the key `gawblin`. Look for that name.
 </Warning>
 
 ## Add it from the terminal
+
+First, [install the `popper` command](/cli/install).
 
 ```bash
 popper mcp install                      # detected agents that need it
