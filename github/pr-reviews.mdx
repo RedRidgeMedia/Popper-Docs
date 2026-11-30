@@ -1,96 +1,96 @@
 ---
 title: "Pull request reviews"
-description: "Get a review on every pull request, posted as comments on the exact lines."
+description: "Turn on reviews, set up each repository and handle held reviews."
 icon: "code-pull-request"
 ---
 
-When a pull request changes, a Mac with Automation on reviews it within seconds. Your Mac reviews the code. It never leaves your machine. You get comments on the exact lines, with fixes you can apply.
+A Mac with Automation on reviews your pull requests. Your Mac reviews the code, and the code never leaves your machine. You get comments on the exact lines.
 
 ## Turn on reviews on this Mac
 
 Open **Automation** and turn on **Reviews on this Mac**.
 
 <Warning>
-POPPER reviews a pull request only when a Mac with Automation on is there to take it. Nothing runs until you turn it on, and POPPER must be open.
+Nothing runs until you turn this on. POPPER reviews a pull request only when such a Mac is there to take it.
 </Warning>
 
-The pill at the top shows how this Mac is doing:
+A status label shows how this Mac is doing:
 
-| Pill | What it means |
+| Label | Meaning |
 |---|---|
-| **Receiving reviews** | This Mac is ready for the next pull request. |
-| **Reviewing** | A review is running now. |
-| **Can't be reached** | POPPER can't reach its server. Reviews start again on this Mac when it's back. |
+| **Receiving reviews** | This Mac is listening for reviews. |
+| **Reviewing** | A review is running. |
+| **Finishing setup** | Setup isn't done yet. |
+| **Can't be reached** | POPPER can't reach its server. Reviews start again here when it's back. |
 | **Off** | Reviews on this Mac are off. |
 
-## The Automation tabs
+## Set up each repository
 
-| Tab | What it shows |
-|---|---|
-| **Reviews** | Every pull request review and its state |
-| **Missed** | Pull requests that weren't reviewed, and why |
-| **Repositories** | Your connected repos and their review settings |
-| **Schedules** | Reviews and Popshot runs on a timer. See [Schedule a review](/review/schedules). |
+Open the **Repositories** tab. For each repository you can change **Auto-review**, **When to review** and **Review settings**.
 
-## Set up each repo
+**When to review** has three choices:
 
-On the **Repositories** tab, each repo has:
+- **New PRs only**
+- **New PRs and every push**
+- **New PRs, and only new commits on each push**
 
-- **Auto-review** to turn automatic reviews on or off.
-- **Triggers** to pick when to review: **New PRs only**, or **New PRs and every push**. You can also choose whether to review draft PRs, PRs from forks and PRs from bots.
-- **Review settings** to pick the depth (**Standard** or **Thorough**), the agents, their models and one effort level. You can add up to 100 paths to ignore.
+A pull request also counts as new when it's reopened or marked ready.
 
-**Hold reviews of PRs from outsiders** is on by default. A pull request from someone who isn't an owner, member or collaborator waits for you. So does a PR from a fork.
+By default, POPPER doesn't automatically review draft pull requests, fork pull requests or bot pull requests. A pull request with the `popper:skip` label is skipped.
 
-To review one pull request right away, use **Review a PR now** and enter its number.
+These are the main review settings:
 
-## Reviews that wait for you
-
-A held review shows **Ready to post**. Open it and choose:
-
-- **Post review** to post it as it is,
-- **Edit and post** to change it first,
-- **Discard** to drop it without posting.
-
-To take back a posted review, click **Retract**. POPPER resolves every comment it posted on that PR.
-
-## On GitHub
-
-POPPER posts comments on the exact lines. Each comment ends with "Useful? React with 👍 / 👎." Your reactions help POPPER learn what's worth your time.
-
-Findings you marked not useful in POPPER stay off the PR.
-
-### Commands you can comment
-
-Anyone with write access to the repo can comment these on a PR:
-
-| Comment | What it does |
-|---|---|
-| `@popper review` | Review this PR now. Add words after it to set a focus. |
-| `@popper pause` | Stop automatic reviews on this PR |
-| `@popper resume` | Turn them back on |
-| `@popper help` | Show the commands |
-
-## Settings for this Mac
-
-Click **Settings for this Mac** in the Automation header. These apply only to this Mac.
-
-- **Reviews at once:** how many pull requests this Mac reviews at the same time.
-- **When this Mac is busy:** **Wait for a free spot**, or **Turn them away (they show in Missed)**.
-- **Largest PR to review:** set **Most files** and **Most changed lines**. Bigger PRs get a note on GitHub, and no review. Lock, generated and vendored files don't count.
-
-Turn on **Notify me** to get a Mac notification when a review is ready, posted or failed.
-
-## Why a PR was missed
-
-| Reason | What to do |
-|---|---|
-| **No Mac was on** | Open POPPER and turn on **Reviews on this Mac**. |
-| **Popper couldn't be reached** | Check this Mac's internet connection. |
-| **Too many reviews were waiting** | Set **When this Mac is busy** to **Wait for a free spot**, or comment `@popper review` on the PR. |
-
-A PR that's too big shows **PR Too Large**. Raise **Largest PR to review**, or click **Review again**.
+| Setting | Default | Meaning |
+|---|---|---|
+| Depth | Standard | Automation offers Standard and Thorough. |
+| Reviewer mode | `single` | Controls how the review runs its groups. |
+| Post mode | Post right away | Or wait for you to post. |
+| Fail level | High | The GitHub check fails at this severity. |
+| **Hold reviews of PRs from outsiders** | On | Fork pull requests and outside contributors wait for you. |
 
 <Note>
-Live checks never run in automatic reviews. They run only in reviews you start yourself.
+This `single` default is for GitHub pull request profiles. Reviews started from the CLI or MCP use a different default. See the [MCP reference](/mcp/tools#start-reviews).
 </Note>
+
+## Review one pull request now
+
+Click **Review a PR now** and enter its number.
+
+## Handle a held review
+
+A held review shows **Ready to post**. Open it, then pick one:
+
+- **Post review** posts it.
+- **Edit and post** lets you change it first.
+- **Discard** drops it without posting.
+
+To take back a posted review, click **Retract**. POPPER asks to resolve every comment it posted on that pull request.
+
+## Limits for this Mac
+
+Click **Settings for this Mac**. These settings apply only to this Mac.
+
+- **Reviews at once** sets how many reviews run together.
+- **When this Mac is busy** can be **Wait for a free spot** or **Leave them for another Mac (Missed if none takes them)**.
+- **Largest PR to review** sets the file and line limits. Bigger pull requests get a note on GitHub instead of a review. Lock, generated and vendored files don't count.
+
+## Why a pull request was missed
+
+The **Missed** tab shows one of these reasons:
+
+| Reason | What to try |
+|---|---|
+| **No Mac was on** | Open POPPER and turn on **Reviews on this Mac**. |
+| **Popper couldn't be reached** | Check your connection. |
+| **Too many reviews were waiting** | Comment `@popper review` on the pull request to try again. |
+
+<Note>
+Live checks run only in reviews you start yourself.
+</Note>
+
+## Next
+
+- [What POPPER posts and its commands](/github/commands)
+- [The `.popper.yml` file](/github/popper-yml)
+
+Back to the [Introduction](/).

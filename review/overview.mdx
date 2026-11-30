@@ -1,0 +1,39 @@
+---
+title: "How Review works"
+description: "What a code review covers, what you choose, and what you get back."
+icon: "magnifying-glass"
+---
+
+Review is the engine that reads your code and reports bugs. POPPER has two more engines: [Popshot](/popshot/overview) and [PopFood](/popfood/overview).
+
+## Which engine do you need?
+
+| Engine | Use it when you want to | What it works on |
+|---|---|---|
+| Review | Find bugs in code | A folder, a GitHub repository or a pull request |
+| Popshot | Find security holes by attacking | A local folder or a website |
+| PopFood | See what breaks when someone uses your app | A website, a Mac app, a repo folder or a phone app |
+
+## What you choose
+
+**A target.** Pick a folder, a repository or a pull request. For a folder, POPPER reviews your uncommitted changes by default. From the CLI or MCP, you can ask for every file instead.
+
+**A depth.** Pick Fast, Standard or Thorough.
+
+**Two agents.** One agent reviews. One agent validates. Two different agents catch more.
+
+**A focus, if you like.** Tell the review what to look at, in plain words.
+
+## What you get back
+
+Every bug gets checked a second time before you see it. Each one comes with proof, a risk score from 0 to 100 and a fix. Reviews only read your code, so you decide what to apply.
+
+You can reject a finding with a reason, and you can undo that later.
+
+## Where your code goes
+
+POPPER runs on your Mac with your agents. POPPER never receives your repo, your API keys or your saved passwords.
+
+POPPER does share some things. Your votes on findings go with each finding's text. A run's name, start time and bug count are shared too. When you vote, a few lines of code can go with your vote. You can turn that off in Settings, under Account, Telemetry.
+
+Next: [Popshot](/popshot/overview). Back to the [Introduction](/).

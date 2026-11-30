@@ -1,0 +1,59 @@
+---
+title: "Commands and comments"
+description: "The @popper commands you can comment, and what POPPER posts on a pull request."
+icon: "comment"
+---
+
+## `@popper` commands
+
+Only the repository's owners, members and collaborators can use these commands. POPPER ignores comments from bots. Put the command on the first line of your comment.
+
+| Comment | What it does |
+|---|---|
+| `@popper review` or `@popper start-review` | Reviews the pull request again. Add a focus after it, such as `@popper review check the auth code`. |
+| `@popper pause` | Stops automatic reviews on this pull request. |
+| `@popper resume` | Turns automatic reviews back on. |
+| `@popper help` | Shows the list of commands. |
+| `@popper ask <question>` | Answers a question about this pull request. |
+| `@popper changelog` | Suggests a changelog entry for this pull request. |
+| `@popper wrong` | Marks a finding as wrong. Reply to its comment with your reason. |
+
+Rules for typing them:
+
+- `pause`, `resume` and `help` must be alone on the first line.
+- `changelog` must be the whole comment.
+- `review` takes the focus from the first line only. POPPER keeps up to 500 characters of it.
+- `review` also accepts the `--force` and `--heavy` options.
+
+## What POPPER posts
+
+### One status comment
+
+POPPER keeps one comment on the pull request and updates it. Nothing shows up until a Mac has taken the review.
+
+| Heading you see | Meaning |
+|---|---|
+| A Popper agent is reviewing this PR. Stand by for results. | A review is running. |
+| Waiting for your Mac | The Mac went offline. The review waits up to 24 hours. |
+| Review ready | POPPER finished. It posts after you approve it in POPPER. |
+| Walkthrough | The review found issues. A table counts them by severity. |
+| No issues found | The review found nothing to fix. |
+| Popper couldn't finish this review | The comment gives a reason. |
+| Popper didn't review this PR because it's too large | It's over your Mac's size limits. |
+| Nothing to review | Automatic reviews are off, or the changes were all skipped. |
+| Your Mac was busy | Your Mac was already running its limit of reviews. |
+| Review stopped | The pull request closed before the review finished. |
+| Review out of date | A new commit arrived before POPPER finished. |
+| Review dismissed | This review wasn't posted. |
+| Review finished after merge | The pull request merged first. Findings stay in POPPER. |
+| Review skipped | No Mac picked it up, or none was online for 24 hours. |
+
+### Comments on lines
+
+POPPER comments on the exact lines, with fixes you can apply. A comment can ask you to react with a thumbs up or thumbs down.
+
+### A check named Popper
+
+POPPER adds a check named **Popper**. It fails when a finding meets your fail level, or when a blocker is open. The default fail level is **High**. Findings that are only partly confirmed don't fail it.
+
+Next: [The `.popper.yml` file](/github/popper-yml). Back to the [Introduction](/).

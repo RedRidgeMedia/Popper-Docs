@@ -1,43 +1,38 @@
 ---
-title: "What Popshot does"
-description: "Popshot is POPPER's pentest tool. It finds what code review misses."
+title: "How Popshot works"
+description: "Popshot attacks your code or website to find security holes."
 icon: "crosshairs"
 ---
 
-Code review reads the diff. Popshot hunts the whole app.
+Popshot is a security attack on your own code or website. It finds what code review misses.
 
-Popshot works your app the way an attacker would, and shows you proof for each hole it finds. It finds critical vulnerabilities that plain code review tools just don't catch.
+## How it differs from Review
 
-## What Popshot can test
+A review looks at your code for bugs. Popshot starts from a goal you write, such as "Find authentication bypasses".
 
-| Target | What Popshot does |
-|---|---|
-| **Code** | Reads a folder on your Mac, or a repository link. It never changes your files. |
-| **Website** | Sends test requests to one website you name, and to no other site. |
-| **Running app** | Starts your app in a copy of your folder, tests it, and stops it when the run ends. |
+## What it can attack
+
+- A folder on your Mac.
+- A website address that starts with `https://`.
+
+Only attack code and websites that you own or have permission to test.
+
+## What you choose
+
+- **A target.** One folder or one website.
+- **A goal.** Say what counts as a win.
+- **An agent.** It does the work.
+- **Optional limits.** You can set how many turns the run may spend. From MCP, you can also set how hard it looks.
+- **Optional second check.** You can name a second model that checks high findings on its own.
+
+## While it runs
+
+You can give a running Popshot a new instruction. You can also stop it.
 
 ## What you get
 
-Each finding ends up as one of these:
+Popshot saves its findings with the run. The run list can show how many were confirmed, rejected or duplicates. It can also count hardening items.
 
-| Mark | What it means |
-|---|---|
-| **Confirmed Bug** | A real hole, with proof. |
-| **Hardening Option** | True, but minor, or not something an attacker can use. Worth a look when you have time. |
-| **Ruled out** | Wrong, already guarded, by design, or a duplicate. |
-| **Checking** | Still being checked. |
+See the commands in the [CLI reference](/cli/commands#popshot) and the tools in the [MCP reference](/mcp/tools#popshot).
 
-Popshot can also write fixes and prove them on a new git branch. See [Prove a fix](/popshot/prove-a-fix).
-
-## Popshot or a Pentest review?
-
-A review with the **Pentest** depth starts from your code changes and attacks each finding again. Popshot starts from a goal you give it, such as "Find authentication bypasses", and explores the whole target to reach it.
-
-<CardGroup cols={2}>
-  <Card title="Start a Popshot" icon="play" href="/popshot/start-a-hunt">
-    Pick a target and a goal, then start.
-  </Card>
-  <Card title="Read the results" icon="chart-network" href="/popshot/read-results">
-    Follow what Popshot found and why.
-  </Card>
-</CardGroup>
+Next: [PopFood](/popfood/overview). Back to the [Introduction](/).

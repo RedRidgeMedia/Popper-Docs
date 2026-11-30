@@ -25,13 +25,6 @@
     "dark": "/logo/dark.svg",
     "href": "https://popper.buzz"
   },
-  "navbar": {
-    "primary": {
-      "type": "button",
-      "label": "Download for Mac",
-      "href": "https://popper.buzz"
-    }
-  },
   "navigation": {
     "global": {
       "anchors": [
@@ -51,43 +44,16 @@
             "icon": "rocket",
             "pages": [
               "index",
-              "quickstart",
-              "get-started/install",
-              "get-started/connect-your-ai",
-              "get-started/how-popper-keeps-code-safe"
+              "quickstart"
             ]
           },
           {
-            "group": "Code review",
+            "group": "Engines",
             "icon": "magnifying-glass",
             "pages": [
-              "review/run-a-review",
-              "review/review-depths",
-              "review/read-findings",
-              "review/apply-a-fix",
-              "review/live-checks",
-              "review/saved-reviews-and-exports",
-              "review/schedules"
-            ]
-          },
-          {
-            "group": "Popshot",
-            "icon": "crosshairs",
-            "pages": [
+              "review/overview",
               "popshot/overview",
-              "popshot/start-a-hunt",
-              "popshot/read-results",
-              "popshot/prove-a-fix"
-            ]
-          },
-          {
-            "group": "PopFood",
-            "icon": "computer-mouse",
-            "pages": [
-              "popfood/overview",
-              "popfood/start-a-run",
-              "popfood/accounts-and-emails",
-              "popfood/permissions"
+              "popfood/overview"
             ]
           },
           {
@@ -95,32 +61,9 @@
             "icon": "github",
             "pages": [
               "github/install-the-app",
-              "github/pr-reviews"
-            ]
-          },
-          {
-            "group": "Phone",
-            "icon": "mobile-screen",
-            "pages": [
-              "phone/use-your-phone"
-            ]
-          },
-          {
-            "group": "Account and settings",
-            "icon": "user-gear",
-            "pages": [
-              "account/sign-in",
-              "account/settings",
-              "account/your-data"
-            ]
-          },
-          {
-            "group": "Help",
-            "icon": "life-ring",
-            "pages": [
-              "help/troubleshooting",
-              "help/faq",
-              "help/get-help"
+              "github/pr-reviews",
+              "github/commands",
+              "github/popper-yml"
             ]
           }
         ]
@@ -142,8 +85,7 @@
             "icon": "plug",
             "pages": [
               "mcp/install",
-              "mcp/tools",
-              "mcp/agent-skill"
+              "mcp/tools"
             ]
           }
         ]

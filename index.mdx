@@ -4,47 +4,47 @@ description: "POPPER runs code reviews on your Mac with the AI you already pay f
 icon: "house"
 ---
 
-POPPER reads your code and tells you what's broken. Then it tells you how to fix it.
-
-It's a Mac app. It runs your reviews with the AI coding tools you already use, so you don't pay per review.
+POPPER is a Mac app that reviews your code. It shows you the bugs and how to fix them.
 
 ## Why POPPER
 
-- **Unlimited code reviews.** POPPER never caps how many reviews you run. Run 10 a day or 200,000 a day.
+- **Unlimited code reviews.** Run as many reviews as you like.
 - **Uses your existing subscriptions.** Claude Code, Codex, Grok, Cursor, OpenCode, AntiGravity, Pi, Muse, OMP, Hermes, OpenClaw.
-- **Or use your own API keys.** Paste a key from a model provider and review all day.
-- **Every bug comes with proof.** You get a 0 to 100 risk score and a fix you can apply.
-
-## What you can do
-
-<CardGroup cols={2}>
-  <Card title="Code review" icon="magnifying-glass" href="/review/run-a-review">
-    Review a folder, a GitHub repo or a pull request. Pick a depth from Quick to Pentest.
-  </Card>
-  <Card title="Popshot" icon="crosshairs" href="/popshot/overview">
-    Popshot is POPPER's pentest tool. It hunts your code, your live website or your running app for the holes code review misses.
-  </Card>
-  <Card title="PopFood" icon="computer-mouse" href="/popfood/overview">
-    POPPER clicks through your app like a real user and shows you what breaks.
-  </Card>
-  <Card title="Automation" icon="clock-rotate-left" href="/github/pr-reviews">
-    Get a review on every GitHub pull request. Run reviews and Popshot on a schedule.
-  </Card>
-</CardGroup>
+- **Or use your own API keys.** Bring a key if you'd rather.
+- **Every bug comes with proof.** You also get a 0 to 100 risk score and a fix you can apply.
 
 ## Start here
 
 <CardGroup cols={2}>
-  <Card title="Quickstart" icon="rocket" href="/quickstart">
-    Download POPPER and run your first review in a few minutes.
+  <Card title="Your first review" icon="rocket" href="/quickstart">
+    Install POPPER and run one review, step by step.
   </Card>
-  <Card title="Connect your AI" icon="plug" href="/get-started/connect-your-ai">
-    Use the AI tools you're already signed in to, or your own API keys.
+  <Card title="GitHub reviews" icon="github" href="/github/install-the-app">
+    Get a review on your pull requests.
   </Card>
-  <Card title="Install POPPER" icon="download" href="/get-started/install">
-    Get the Mac app and keep it up to date.
+</CardGroup>
+
+## Understand the three engines
+
+<CardGroup cols={3}>
+  <Card title="Review" icon="magnifying-glass" href="/review/overview">
+    Reviews your code and lists the bugs.
   </Card>
-  <Card title="How POPPER keeps your code safe" icon="shield-halved" href="/get-started/how-popper-keeps-code-safe">
-    Your code stays on your Mac, and agents can only read it.
+  <Card title="Popshot" icon="crosshairs" href="/popshot/overview">
+    Attacks your code or website to find security holes.
+  </Card>
+  <Card title="PopFood" icon="computer-mouse" href="/popfood/overview">
+    Uses your app like a real person and reports the bugs.
+  </Card>
+</CardGroup>
+
+## Work from a terminal or your agent
+
+<CardGroup cols={2}>
+  <Card title="CLI" icon="terminal" href="/cli/commands">
+    Every `popper` command and flag.
+  </Card>
+  <Card title="MCP" icon="plug" href="/mcp/tools">
+    Every tool your coding agent can call.
   </Card>
 </CardGroup>
