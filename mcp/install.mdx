@@ -1,65 +1,60 @@
 ---
-title: "Add POPPER to your agent"
-description: "Install the POPPER MCP server into your coding agents from Settings."
+title: "Connect your coding agent"
+description: "Add POPPER's MCP server to your coding agent."
 icon: "plug-circle-plus"
 ---
 
-The POPPER MCP server lets your coding agent start reviews, wait for them and read findings for you. MCP is the standard way coding agents talk to other tools. The server comes with the app.
+MCP is how a coding agent talks to other tools. POPPER's MCP server lets your agent start reviews, wait for them and read findings.
 
-## Install from Settings
+## Add it from Settings
 
 <Steps>
-  <Step title="Open Install MCP">
-    In POPPER, open **Settings** and click **Install MCP** at the top.
+  <Step title="Open Integrations">
+    In POPPER, open **Settings**, then **Integrations**.
+  </Step>
+  <Step title="Click Connect agents">
+    In the **Agent tools and skill** card, click **Connect agents**.
   </Step>
   <Step title="Choose your agents">
-    POPPER marks the agents it found on this Mac as **Detected**. Tick the ones you use.
+    Tick the agents you use.
   </Step>
-  <Step title="Apply">
-    Click **Apply**. You'll see "Done. Restart the agents you changed."
-  </Step>
-  <Step title="Restart your agents">
-    Quit and reopen each agent you picked. POPPER's tools show up in it.
+  <Step title="Install and restart">
+    Click **Install**. Restart the agents you changed.
   </Step>
 </Steps>
 
-## Agents it can install into
+POPPER adds its tools and the `/popper` skill to each agent you pick.
 
-| Agent | ID for the CLI |
-|---|---|
-| Claude Code | `claude-code` |
-| Codex | `codex` |
-| Grok | `grok` |
-| Cursor | `cursor` |
-| OpenCode | `opencode` |
-| AntiGravity | `antigravity` |
-| OMP (oh-my-pi) | `oh-my-pi` |
-| Gemini CLI | `gemini-cli` |
-| Kimi | `kimi` |
-| Kilo | `kilo` |
+<Warning>
+In your agent's MCP settings, the server is saved under the key `gawblin`. Look for that name.
+</Warning>
 
-## What each status means
-
-| Status | What it means |
-|---|---|
-| **Installed** | POPPER is set up in this agent. |
-| **Not installed** | It isn't set up yet. |
-| **Update available** | The setup is from an older copy of the app. Click **Update**. |
-| **Can't read config** | POPPER couldn't safely read or update this agent's config file, so it left the file alone. Read the message next to the agent, fix what it names, and keep the file's own format (JSON or TOML). Then try again. |
-
-POPPER keeps a one-time backup of each config file before it changes it.
-
-## Install from the terminal
+## Add it from the terminal
 
 ```bash
-popper mcp install                     # every agent POPPER finds
-popper mcp install --agent claude-code # just one, repeat for more
-popper mcp status                      # where it's installed
-popper mcp remove --agent codex        # take it out
+popper mcp install                      # detected agents that need it
+popper mcp install --agent claude-code  # one agent, repeat the flag for more
+popper mcp status                       # where it's installed
+popper mcp remove --agent codex         # remove it
 ```
 
-## Keep POPPER open
+POPPER backs up a config file before it changes it. If it can't safely read a file, it leaves the file alone.
 
-Your agent talks to the POPPER app on your Mac. Keep POPPER open while your agent uses it.
+## Agent IDs
 
-Next: [MCP tools](/mcp/tools).
+Use these values with `--agent`. POPPER may ask you to add the server by hand for some agents.
+
+| ID | ID | ID |
+|---|---|---|
+| `claude-code` | `codex` | `grok` |
+| `cursor` | `oh-my-pi` | `antigravity` |
+| `gemini-cli` | `opencode` | `kimi` |
+| `kilo` | `copilot` | `factory` |
+| `qwen` | `cline` | `goose` |
+| `auggie` | `amp` | `kiro` |
+| `junie` | `vibe` | `hermes` |
+| `openclaw` | `codebuddy` | `pi` |
+| `qoder` | `devin` | `muse` |
+| `prime` | `mimo` | |
+
+Next: [MCP tools](/mcp/tools). Back to the [Introduction](/).

@@ -4,35 +4,31 @@ description: "Add the popper command to your terminal from POPPER's Settings."
 icon: "terminal"
 ---
 
-The `popper` command lets you start reviews, wait for them and read findings from a terminal. It comes with the app, so there's nothing extra to download.
+The `popper` command comes with the Mac app. You turn it on from Settings.
 
 ## Install
 
 <Steps>
   <Step title="Open Settings">
-    In POPPER, open **Settings**.
+    In POPPER, open **Settings**, then **Integrations**.
   </Step>
   <Step title="Click Install CLI">
-    Click **Install CLI** at the top of Settings, then **Install**.
+    In the **Command line** card, click **Install CLI**. Then click **Install**.
   </Step>
   <Step title="Open a new terminal">
     You'll see "Installed. Open a new terminal and run popper --help." Do that.
   </Step>
 </Steps>
 
+The command lives at `~/.local/bin/popper`. If your shell can't find it, add this line to your shell profile:
+
 ```bash
-popper --help
+export PATH="$HOME/.local/bin:$PATH"
 ```
 
-The command lives at `~/.local/bin/popper`. The **Shell PATH** row tells you if that folder is on your terminal's path. If it isn't, add `~/.local/bin` to your `PATH`.
-
 <Note>
-Another `popper` command already at that path? POPPER leaves it untouched and shows **Name taken**.
+If another `popper` command is already there, POPPER leaves it alone and shows **Name taken**.
 </Note>
-
-## Update
-
-After POPPER updates, the dialog may show **Update available**. Click **Update** so the command points at the new app.
 
 ## Check your setup
 
@@ -40,18 +36,16 @@ After POPPER updates, the dialog may show **Update available**. Click **Update**
 popper doctor
 ```
 
-`popper doctor` checks the app, your agents and your `PATH`.
+It checks the connection to the app, the agents that are on, and your `PATH`.
 
 ## The menu
 
-Run plain `popper` in a terminal to open a menu. Use the arrow keys to move, Enter to pick and Esc to go back.
+Run `popper` with nothing after it, or run `popper ui`, to open a menu in your terminal. This works only in a real terminal window.
 
-Leave a field out of `popper review` or `popper popshot` and it asks for it, step by step.
+If you leave a field out of `popper review` or `popper popshot` in a terminal, it asks you for it.
 
 ## The app starts when you need it
 
-The first command starts POPPER if it isn't running. Add `--no-start` to any command to skip that. It then exits with code 3 if POPPER isn't running.
+A command starts POPPER in the background if it isn't running. Add `--no-start` to stop that.
 
-To open the POPPER window from a terminal, run `popper app`.
-
-Next: [CLI commands](/cli/commands).
+Next: [CLI commands](/cli/commands). Back to the [Introduction](/).

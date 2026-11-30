@@ -1,73 +1,56 @@
 ---
 title: "PopFood commands"
-description: "Start, follow and stop PopFood tests from your terminal."
+description: "Start, follow and manage PopFood tests from your terminal."
 icon: "computer-mouse"
 ---
 
-## Start a test
+All PopFood commands accept `--json` and `--no-start`.
 
-```bash
-popper popfood <target> --focus "<what to test>" [flags]
-```
+## `popper popfood <target>`
 
-The target is a website (`https://...`), a Mac app name, a local folder, or a phone app:
+The target is one of these:
 
-- iOS Simulator: `ios:<simulator id>/<bundle id>`
-- Android emulator: `android:<emulator serial>/<package>`
+- A website, such as `https://staging.myapp.com`.
+- A Mac app name.
+- A local folder.
+- An iOS Simulator app: `ios:<simulator id>/<bundle id>`.
+- An Android emulator app: `android:<emulator serial>/<package>`.
 
 | Flag | What it does | Default |
 |---|---|---|
-| `--focus` | What to test, such as "sign-up and checkout" | |
+| `--focus` | What to test. Required. | None |
+| `--agent` | `claude` or `codex` | `claude` |
+| `--model` | The model to use. | Unset |
+| `--effort` | `low`, `standard`, `high` or `maximum` | Unset |
 | `--depth` | `quick`, `thorough` or `every-inch` | `thorough` |
-| `--screens` | `desktop`, `phone` or `both` | `desktop` |
-| `--agent` | The agent | `claude` |
+| `--screens` | `desktop`, `phone` or `both`. Used for websites and repo folders. | `desktop` |
 | `--account` | `none`, `manual`, `login` or `agent-email` | `none` |
-| `--login-file` | With `--account login`, a JSON file of test accounts | |
-| `--agent-email` | With `--account agent-email`, `auto` or a saved address | |
-| `--payment` | `stripe-success`, `stripe-decline`, `stripe-3ds`, `chargebee-test` or `paypal-sandbox` | none |
-| `--allow-irreversible` | Lets PopFood do things that can't be undone | off |
-| `--no-ask` | Don't stop to ask you questions | off |
-| `--wait` | Waits for the test and prints the report | off |
-| `--timeout` | Seconds `--wait` waits | The depth's time limit plus 5 minutes: 1200 for `quick`, 3000 for `thorough`, 7500 for `every-inch` |
+| `--login-file` | A file of test logins. Use only with `--account login`. | Unset |
+| `--agent-email` | A saved test inbox address, or `auto`. Use only with `--account agent-email`. | `auto` |
+| `--payment` | `stripe-success`, `stripe-decline`, `stripe-3ds`, `chargebee-test` or `paypal-sandbox` | None |
+| `--allow-destructive` | Turns on the allow-destructive setting for the run. | Off |
+| `--no-ask` | Turns on the no-ask setting for the run. | Off |
+| `--wait` | Waits and prints the report. | Off |
+| `--timeout` | Seconds `--wait` waits. | The depth's time limit plus 300 seconds |
+| `--fail-on` | With `--wait` only. Takes `critical`, `high`, `medium` or `low`. Repeat findings don't count. | Off |
+
+Card numbers never go on the command line.
+
+With `--wait`, the default waits are 1200 seconds for `quick`, 3000 for `thorough` and 7500 for `every-inch`.
+
+With `--wait`, a complete run exits 0. A stopped or failed run exits 2. A timeout exits 4. A complete run that matches `--fail-on` exits 5. A wrong flag exits 1.
 
 ```bash
 popper popfood https://staging.myapp.com --focus "Sign up, then buy the Pro plan" --account agent-email --payment stripe-success --wait
 ```
 
-With `--wait`, `popper` exits 0 when the test completes, 2 if it fails or stops, and 4 on timeout. A test that times out keeps running.
+## Other PopFood commands
 
-## Test accounts from a file
+| Command | Flags | What it does |
+|---|---|---|
+| `popper popfoods` | None | Lists PopFood runs. |
+| `popper popfood-show <runId>` | `--fail-on` | Prints a run's report. A run ID starts with `pf-`. |
+| `popper stop <runId>` | None | Stops a PopFood run. |
+| `popper popfood-emails remove <address-or-id>` | None | Removes a saved email and its inbox. If the inbox may still exist, POPPER says so. |
 
-`--account login --login-file <path>` reads a JSON list of 1 to 5 accounts:
-
-```json
-[
-  { "label": "Admin", "email": "admin@example.com", "password": "test-password" }
-]
-```
-
-Add `"totp"` for an account with a one-time code app. Use a full path. POPPER stores the logins encrypted and keeps only a reference.
-
-<Warning>
-Delete the login file after you use it.
-</Warning>
-
-## Follow and stop tests
-
-| Command | What it does |
-|---|---|
-| `popper popfoods` | Lists PopFood runs |
-| `popper popfood-show <runId>` | Prints a PopFood run's report |
-| `popper stop <runId>` | Stops a PopFood run. Its ID starts with `pf-`. |
-
-## Saved emails
-
-```bash
-popper popfood-emails remove <address>
-```
-
-Removes a saved email and tries to delete its inbox. If the inbox couldn't be deleted, you'll see "Email removed; the inbox may still exist."
-
-## From the menu
-
-Run plain `popper` and pick **New PopFood run**. It asks for the target, what to test and the depth, then runs with Claude and waits. Use the flags above for accounts and payments.
+Back to [CLI commands](/cli/commands) or the [Introduction](/).
