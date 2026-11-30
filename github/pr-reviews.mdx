@@ -4,7 +4,9 @@ description: "Turn on reviews, set up each repository and handle held reviews."
 icon: "code-pull-request"
 ---
 
-A Mac with Automation on reviews your pull requests. Your Mac reviews the code, and the code never leaves your machine. You get comments on the exact lines.
+A Mac with Automation on reviews your pull requests. Your Mac runs the review. Review comments on GitHub can include code excerpts and suggested code. With a connected account, POPPER can also sync the run report.
+
+POPPER comments on the exact lines when GitHub can place them. Other findings go in the review summary.
 
 ## Turn on reviews on this Mac
 
@@ -36,7 +38,7 @@ Open the **Repositories** tab. For each repository you can change **Auto-review*
 
 A pull request also counts as new when it's reopened or marked ready.
 
-By default, POPPER doesn't automatically review draft pull requests, fork pull requests or bot pull requests. A pull request with the `popper:skip` label is skipped.
+By default, automatic reviews skip draft, fork and bot pull requests. They also skip pull requests labeled `popper:skip`.
 
 These are the main review settings:
 
@@ -45,8 +47,8 @@ These are the main review settings:
 | Depth | Standard | Automation offers Standard and Thorough. |
 | Reviewer mode | `single` | Controls how the review runs its groups. |
 | Post mode | Post right away | Or wait for you to post. |
-| Fail level | High | The GitHub check fails at this severity. |
-| **Hold reviews of PRs from outsiders** | On | Fork pull requests and outside contributors wait for you. |
+| Fail the check on | High or worse | The GitHub check fails for confirmed findings rated High or Critical. |
+| **Hold reviews of PRs from outsiders** | On | A review of a fork or an outside contributor's pull request waits for your approval. Automatic reviews skip forks by default. |
 
 <Note>
 This `single` default is for GitHub pull request profiles. Reviews started from the CLI or MCP use a different default. See the [MCP reference](/mcp/tools#start-reviews).
@@ -54,17 +56,16 @@ This `single` default is for GitHub pull request profiles. Reviews started from 
 
 ## Review one pull request now
 
-Click **Review a PR now** and enter its number.
+In **Automation**, open the **Repositories** tab. Under **Review a PR now**, pick the repository and enter the PR number. Then click **Review a PR now**.
 
 ## Handle a held review
 
 A held review shows **Ready to post**. Open it, then pick one:
 
-- **Post review** posts it.
-- **Edit and post** lets you change it first.
+- **Edit and post** opens the review editor. Edit the review if you need to, then click **Post review**.
 - **Discard** drops it without posting.
 
-To take back a posted review, click **Retract**. POPPER asks to resolve every comment it posted on that pull request.
+To take back a posted review, click **Retract** and confirm. POPPER tries to resolve the threads from that review. Threads with a reply from a person stay open. The comments stay on GitHub.
 
 ## Limits for this Mac
 

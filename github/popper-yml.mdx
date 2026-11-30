@@ -33,13 +33,13 @@ Every key goes under `reviews`.
 | `reviews.auto` | true or false | `true` | Allows automatic reviews for this repository. |
 | `reviews.ignore` | List, up to 100 items of up to 300 characters | Empty list | Leaves matching paths out of the review. |
 | `reviews.instructions` | Text | Empty | Adds repository-wide instructions. POPPER keeps up to 2,000 characters. |
-| `reviews.skip_docs_only` | true or false | `false` | Skips automatic reviews when only documentation changed. |
-| `reviews.rules_files` | List, up to 20 items of up to 300 characters | Default instruction files | Adds instructions from named files on the default branch. |
+| `reviews.skip_docs_only` | true or false | `false` | Skips a review when every changed file is in `docs/` or ends in `.md`, `.mdx` or `.txt`. This includes reviews you ask for. |
+| `reviews.rules_files` | List, up to 20 items of up to 300 characters | `AGENTS.md` and `CLAUDE.md` | Replaces the default list with files from the default branch. Use `[]` to load none. |
 | `reviews.folders` | List, up to 20 rows | Empty list | Sets extra rules per folder. Use each folder name once. |
 
 ## Folder rows
 
-POPPER applies the nearest matching folder row to each changed file.
+For each changed file it reviews, POPPER uses the closest matching folder row. Folder rows don't apply to pull requests with 3,000 or more changed files.
 
 | Key | Type and limit | What it does |
 |---|---|---|
@@ -61,6 +61,6 @@ Paths in `reviews.ignore` add to the paths you ignore in the repository's settin
 
 ## Turn off automatic reviews
 
-Set `reviews.auto` to `false`. The pull request comment then says automatic reviews are off. You can still comment `@popper review`.
+Set `reviews.auto` to `false`. The pull request comment then says automatic reviews are off. With **Auto-review** still on in Automation, you can comment `@popper review`.
 
 Next: [Commands and comments](/github/commands). Back to the [Introduction](/).
