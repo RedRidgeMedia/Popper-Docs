@@ -1,0 +1,47 @@
+---
+title: "How PopFood works"
+description: "PopFood uses your app like a real person and reports the bugs it finds."
+icon: "computer-mouse"
+---
+
+PopFood tests your app by using it like a real user. Then it reports the bugs it finds.
+
+## How it differs from Review and Popshot
+
+Review looks at code. Popshot attacks for security holes. PopFood uses the running app.
+
+## What it can test
+
+| Target | Ways to start it include |
+|---|---|
+| A website | CLI or MCP |
+| A Mac app | CLI or MCP |
+| A repo folder | App or CLI |
+| A phone app on the iOS Simulator or Android emulator | CLI |
+
+Only test apps and websites that you own or have permission to test.
+
+## What you choose
+
+- **A focus.** Say what to test, such as sign-up and checkout.
+- **A depth.** Pick `quick`, `thorough` or `every-inch`. The default is `thorough`. Their time limits are 15, 45 and 120 minutes.
+- **An agent.** PopFood runs with Claude or Codex. Claude is the default. Your account needs access to PopFood, and the agent must be on.
+- **Screens.** For websites and repos, pick desktop, phone or both.
+
+## Accounts and payments
+
+PopFood can run with no account, or wait while you sign in yourself. The CLI can use test logins from a file. The CLI and MCP can use a test email inbox.
+
+For checkout tests, you can pick a test payment preset. Card numbers never go on the command line.
+
+## Questions during a run
+
+A run can stop to ask you something. Your coding agent can answer some questions. Only you can answer a blocked action or a site password.
+
+On a Mac app test, POPPER needs two macOS permissions. **Accessibility** lets POPPER click and type in your app. **Screen Recording** lets it see your app's window.
+
+## Commands
+
+See [PopFood commands](/cli/popfood-commands) and the [PopFood MCP tools](/mcp/tools#popfood).
+
+Back to the [Introduction](/).

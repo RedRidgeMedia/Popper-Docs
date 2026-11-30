@@ -1,47 +1,65 @@
 ---
-title: "Quickstart"
-description: "Begin with a guide on the fastest path to a successful outcome"
+title: "Install and run your first review"
+description: "Install POPPER, run one local review and learn how to read the results."
+icon: "rocket"
 ---
 
-Describe how someone begins using your product. What is the first thing they need to do? Are there any prerequisites?
+In this lesson you install POPPER, connect an AI agent, and review one folder.
 
-A quickstart should take someone from zero to using your product. They'll get a quick win and a sense of what they can accomplish.
+## Before you start
 
-## Prerequisites
+You need these:
 
-Before you begin, you must have:
+- A Mac.
+- An AI coding agent, such as Claude Code or Codex. An API key works too.
+- A Git project folder with an uncommitted change to a source code file.
 
-- Requirement one (for example, Node.js 18+, a free account, an API key)
-- Requirement two (for example, a compatible device, a compatible browser, a compatible operating system)
-
-## Get started
+## Steps
 
 <Steps>
-  <Step title="Install">
-    Describe how to install your product or sign up.
-
-    ```bash
-    npm install your-package
-    ```
+  <Step title="Get the app">
+    On the [POPPER website](https://popper.buzz), click **Download for Mac**. Sign up or sign in if the site asks. Then install POPPER and open it.
   </Step>
-  <Step title="Configure">
-    Describe any setup or configuration needed before first use.
+  <Step title="Finish the welcome screens">
+    The first run shows Welcome, Sign in, About you, Agents and Permissions screens. You can skip steps with buttons such as **Continue without signing in**, **Not now** and **Skip for now**.
 
-    ```bash
-    your-cli init
-    ```
+    The Permissions screen is for testing your Mac apps. You don't need it for this lesson.
   </Step>
-  <Step title="Run it">
-    Show the first thing a user does to see it working.
+  <Step title="Connect your account">
+    You can skip this step for a local review. To use your phone or Automation, open **Settings**, then **Account**. Click **Connect** and sign in with your browser.
+  </Step>
+  <Step title="Check your agent">
+    Open **Settings**, then **Agents**. Click **Add provider** if your agent isn't in the list.
 
-    ```bash
-    your-cli start
-    ```
+    If an agent needs you to sign in, follow the steps POPPER shows. Then click **Check sign-in**. An agent that uses a key shows **Key saved** or **Key needed**.
+  </Step>
+  <Step title="Pick your folder">
+    Click **New Review** in the sidebar. Under **Target**, pick **Folder** and choose your project. You can also drop a folder on the screen.
+
+    In a git folder, POPPER reviews your uncommitted changes.
+  </Step>
+  <Step title="Pick a depth">
+    Under **Depth**, pick **Fast**. The other choices are **Standard** and **Thorough**.
+  </Step>
+  <Step title="Pick your agents">
+    Under **Agents**, pick a **Review** agent and a **Validate** agent. If you pick the same one twice, POPPER tells you two different agents catch more.
+  </Step>
+  <Step title="Start the review">
+    Click **Start local review**. You can watch findings show up while the review runs. POPPER checks them as it goes. It labels any it could only partly confirm as **Partly confirmed**. It labels any it couldn't verify as **Couldn't verify**.
+  </Step>
+  <Step title="Read a finding">
+    Open a finding to see its **Impact**, **How it happens** and **How to fix**, when POPPER has them. Reviews only read your code. Check any suggested fix before you apply it.
   </Step>
 </Steps>
 
-<Tip>
-  Give people a way to get help. This could be a link to a support page, a chat with a customer support agent, or a forum for your product.
+## If you see "No uncommitted changes to review."
 
-  Example: Need help? Reach out to us at [support@yourcompany.com](mailto:support@yourcompany.com).
-</Tip>
+POPPER found no new changes in your git folder. Make an uncommitted change to a source code file and start again, or review a pull request instead.
+
+## What's next
+
+- Learn what each engine does in [Review](/review/overview).
+- Set up [GitHub reviews](/github/install-the-app).
+- Run reviews from your [terminal](/cli/install).
+
+Back to the [Introduction](/).

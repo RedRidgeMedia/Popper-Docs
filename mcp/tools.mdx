@@ -1,0 +1,148 @@
+---
+title: "MCP tools"
+description: "Every tool on POPPER's MCP server and every input it takes."
+icon: "toolbox"
+---
+
+The server calls itself `popper`, version `0.1.0`. Your agent picks tools from what you ask.
+
+<Warning>
+Many tool descriptions tell your agent to act only when you ask. Your agent decides whether to follow that. Check each action before you approve it.
+</Warning>
+
+## Old tool names
+
+13 tools also answer to an older `gawblin_` name. Each one has the same inputs as its `popper_` twin. Those are `list_agents`, `start_review`, `start_reviews`, `list_runs`, `get_run`, `wait_for_run`, `run_report`, `stop_run`, `decide_pause`, `reject_finding`, `restore_finding`, `list_saved_reviews` and `read_saved_review`. With the 23 other `popper_` tools, the server lists 49 names.
+
+## Shared inputs
+
+| Input | Meaning |
+|---|---|
+| `runId` | A run's ID. |
+| `findingId` | A finding's ID. |
+| `AgentInput` | `providerId` (required, from `popper_list_agents`), optional `model`, optional `effort` (`low`, `standard`, `high` or `maximum`). |
+
+## Start reviews
+
+| Tool | Inputs | What it does |
+|---|---|---|
+| `popper_list_agents` | None | Lists agents, models, efforts and review defaults. |
+| `popper_start_review` | See the next table. | Starts one review. |
+| `popper_start_reviews` | `reviews`: 1 to 10 review inputs | Starts several reviews. Each one succeeds or fails on its own. |
+| `popper_prepare_folder` | `path` | Gets a folder ready ahead of its review. Answers `started`, `not-a-folder`, `refused` or `busy`. |
+
+### Review inputs
+
+| Input | Required | Value |
+|---|---|---|
+| `target` | Yes | See below. |
+| `reviewAgent` | Yes | An `AgentInput`. |
+| `validateAgent` | Yes | An `AgentInput`. |
+| `depth` | No | Fast, Standard or Thorough. The tool says it defaults to Standard. Older depth words also work. |
+| `reviewerMode` | No | `parallel` or `single`. The tool says it defaults to `parallel`. |
+| `customReview` | No | What to focus on, up to 8,000 characters. |
+| `commentOnPr` | No | Defaults to `false`. Starting a review with it doesn't post to GitHub. To post reviews, set up [Automation](/github/pr-reviews). |
+| `reviewScope` | No | Folders only. `all` scans eligible files, with or without Git changes. By default, a Git folder reviews uncommitted changes. A folder without Git gets scanned. |
+
+If you leave out `depth`, `reviewerMode`, `customReview` or `commentOnPr`, POPPER uses its New Review defaults.
+
+A `target` is one of these:
+
+- A folder: `kind` set to `folder`, and an absolute `path`.
+- A repository: `kind` set to `repo`, `repository` as `owner/name`, and an optional `ref`.
+- A pull request: `kind` set to `pr`, `repository` and `number`.
+
+For a repository or pull request, install the GitHub CLI (`gh`) on this Mac and sign in first.
+
+## Follow and read reviews
+
+| Tool | Inputs | What it does |
+|---|---|---|
+| `popper_list_runs` | None | Lists review runs in the open app. |
+| `popper_get_run` | `runId` | Reads phase, status, outcome and findings. |
+| `popper_wait_for_run` | `runId`, optional `timeoutSeconds` (1 to 1800, default 300) | Waits until the run ends or time is up. |
+| `popper_run_report` | `runId` | Returns a short Markdown report. |
+| `popper_get_events` | `runId`, `since` (0 or more) | Reads events after a number. |
+| `popper_get_history` | `runId` | Reads finding history. |
+| `popper_list_saved_reviews` | None | Lists saved reviews from earlier sessions. |
+| `popper_read_saved_review` | `runId` | Reads one saved review. |
+| `popper_trace_path` | `runId` | Returns the diagnostic trace path. |
+| `popper_status` | None | Checks POPPER's background host. |
+
+## Change reviews
+
+| Tool | Inputs | What it does |
+|---|---|---|
+| `popper_stop_run` | `runId` | Stops a running review. |
+| `popper_decide_pause` | `runId`, `pauseEventId`, `decision` | Answers a paused run. |
+| `popper_resume_run` | `runId` | Resumes an interrupted review as a new run. |
+| `popper_verify_rest` | `runId` | Checks the remaining findings. |
+| `popper_suggest_patch` | `runId`, `findingId` | Prepares a patch in a scratch copy. Your project stays unchanged. |
+| `popper_reject_finding` | `runId`, `findingId`, `reason` (up to 2,000 characters) | Marks a finding rejected by you. |
+| `popper_restore_finding` | `runId`, `findingId` | Undoes your rejection. |
+| `popper_archive_run` | `runId` | Archives a review. |
+| `popper_rename_run` | `runId`, `name` (up to 200 characters) | Renames a review. |
+| `popper_delete_run` | `runId`, `confirm` (must be `true`) | Permanently deletes an archived, finished review. |
+
+To find `pauseEventId`, call `popper_get_events` with the run ID and `since` set to `0`. Use the `eventId` of the `run.paused` event.
+
+A `decision` is one of these:
+
+- `{ "action": "continue" }`
+- `{ "action": "stop" }`
+- `{ "action": "switch-agent", "providerId": "codex" }`
+
+## Popshot
+
+| Tool | Inputs | What it does |
+|---|---|---|
+| `popper_start_popshot` | `folder`, `objective`, `agent`, and optional `depth`, `checkModel`, `maxTicks` | Starts a Popshot run. |
+| `popper_list_popshot` | None | Lists Popshot runs, past ones too. |
+| `popper_get_popshot` | `runId` | Reads a run and its saved findings. |
+| `popper_wait_for_popshot` | `runId`, optional `timeoutSeconds` (up to 1800, default 300) | Waits for a run. |
+| `popper_direct_popshot` | `runId`, `instruction` (up to 8,000 characters) | Gives a running Popshot a new instruction. |
+| `popper_stop_popshot` | `runId` | Stops a run. |
+
+For `popper_start_popshot`:
+
+- `folder` is an absolute folder path, or a website address starting with `http://` or `https://`.
+- `objective` is up to 8,000 characters.
+- `agent` is an `AgentInput`.
+- `depth` is `low`, `standard`, `high` or `maximum`. If you leave it out, it follows the agent's effort.
+- `checkModel` is a model name.
+- `maxTicks` is a whole number from 1 to 10,000.
+
+## PopFood
+
+| Tool | Inputs | What it does |
+|---|---|---|
+| `popper_start_popfood` | See the next table. | Starts a PopFood run on a website or Mac app. |
+| `popper_list_popfood` | None | Lists PopFood runs, past ones too. |
+| `popper_get_popfood` | `runId` | Reads a run, its findings and any waiting question. |
+| `popper_wait_for_popfood` | `runId`, optional `timeoutSeconds` (up to 1800, default 300) | Waits for a run. |
+| `popper_stop_popfood` | `runId` | Stops a run. |
+| `popper_answer_popfood` | `runId`, `askId` (up to 64 characters), `answer` | Answers a waiting question, or skips it. |
+
+An `answer` is `{ "text": "..." }`, up to 2,000 characters, or `{ "skip": true }`. Only you can give a text answer for a blocked action or a site password. Your agent can skip those.
+
+### Inputs for `popper_start_popfood`
+
+| Input | Required | Value |
+|---|---|---|
+| `target` | Yes | A website: `kind` `website`, `url`, and `owned` set to `true`. Or a Mac app: `kind` `mac-app` and `app`. |
+| `focus` | Yes | What to test, up to 8,000 characters. |
+| `depth` | No | `quick`, `thorough` or `every-inch`. Default `thorough`. |
+| `screens` | No | `desktop`, `phone` or `both`. Used for websites. |
+| `agent` | No | `claude` or `codex`. Default `claude`. |
+| `model` | No | A model name. |
+| `effort` | No | `low`, `standard`, `high` or `maximum`. |
+| `account` | No | `mode` is `none` (default), `sign-in-manually`, `agent-creates` with `emailId`, or `agent-email` with an optional `address`. |
+| `payment` | No | `mode` is `none` (default), or `preset` with a `preset` value. |
+
+The `preset` values are `stripe-success`, `stripe-decline`, `stripe-3ds`, `chargebee-test` and `paypal-sandbox`.
+
+For `agent-email`, leave out `address` to reuse your newest saved test inbox. POPPER makes one if you have none. Your agent should do that only when you ask.
+
+A local repo run starts only from the app or the CLI. Login passwords and card numbers never go through MCP. Only you can OK a blocked action or give a site password, in POPPER.
+
+Back to the [Introduction](/).

@@ -1,0 +1,62 @@
+---
+title: "PopFood commands"
+description: "Start, follow and manage PopFood tests from your terminal."
+icon: "computer-mouse"
+---
+
+All PopFood commands accept `--json` and `--no-start`.
+
+## `popper popfood <target>`
+
+The target is one of these:
+
+- A website, such as `https://staging.myapp.com`.
+- A Mac app name.
+- A local repo folder that POPPER can start as a web app.
+- An iOS Simulator app: `ios:<simulator id>/<bundle id>`. Boot the simulator and install the app first.
+- An Android emulator app: `android:<emulator serial>/<package>`. Start the emulator and install the app first. You also need `adb`.
+
+| Flag | What it does | Default |
+|---|---|---|
+| `--focus` | What to test, up to 8,000 characters. Required. | None |
+| `--agent` | `claude` or `codex` | `claude` |
+| `--model` | The model to use. | Unset |
+| `--effort` | `low`, `standard`, `high` or `maximum` | Unset |
+| `--depth` | `quick`, `thorough` or `every-inch` | `thorough` |
+| `--screens` | `desktop`, `phone` or `both`. Used for websites and repo folders. | `desktop` |
+| `--account` | `none`, `manual`, `login` or `agent-email`. `login` doesn't work on phone apps. | `none` |
+| `--login-file` | A [login file](#login-file). Use only with `--account login`. | Unset |
+| `--agent-email` | A saved test inbox address, or `auto`. `auto` uses your newest saved inbox, or makes one if you have none. Use only with `--account agent-email`. | `auto` |
+| `--payment` | `stripe-success`, `stripe-decline`, `stripe-3ds`, `chargebee-test` or `paypal-sandbox`. Test payments don't work on phone apps. | None |
+| `--allow-destructive` | On a live website, lets the run click pay, delete, send and publish without your OK. Leave it off for normal tests. | Off |
+| `--no-ask` | Skips questions the run would ask you. | Off |
+| `--wait` | Waits and prints the report. | Off |
+| `--timeout` | Seconds `--wait` waits. | The depth's time limit plus 300 seconds |
+| `--fail-on` | With `--wait` only. Takes `critical`, `high`, `medium` or `low`. Repeat findings don't count. | Off |
+
+Card numbers never go on the command line.
+
+With `--wait`, the default waits are 1200 seconds for `quick`, 3000 for `thorough` and 7500 for `every-inch`.
+
+With `--wait`, a complete run exits 0. A stopped or failed run exits 2. A timeout exits 4. A complete run that matches `--fail-on` exits 5. A wrong flag exits 1.
+
+```bash
+popper popfood https://staging.myapp.com --focus "Sign up, then buy the Pro plan" --account agent-email --payment stripe-success --wait
+```
+
+## Login file
+
+Use test accounts. The login file is a regular JSON file, up to 16 KiB. It holds a list of one to five logins.
+
+Each login needs a `label`, an `email` and a `password`. `totp` is optional. Each `label` must be different. A label takes up to 80 letters, numbers, spaces, underscores or hyphens.
+
+## Other PopFood commands
+
+| Command | Flags | What it does |
+|---|---|---|
+| `popper popfoods` | None | Lists PopFood runs. |
+| `popper popfood-show <runId>` | `--fail-on` | Prints a run's report. A run ID starts with `pf-`. |
+| `popper stop <runId>` | None | Stops a PopFood run. |
+| `popper popfood-emails remove <address-or-id>` | None | Removes a saved email and its inbox. If the inbox may still exist, POPPER says so. |
+
+Back to [CLI commands](/cli/commands) or the [Introduction](/).

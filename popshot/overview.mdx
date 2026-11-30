@@ -1,0 +1,38 @@
+---
+title: "How Popshot works"
+description: "Popshot attacks your code or website to find security holes."
+icon: "crosshairs"
+---
+
+Popshot is a security attack on your own code or website.
+
+## How it differs from Review
+
+A review looks at your code for bugs. Popshot starts from a goal you write, such as "Find authentication bypasses".
+
+## What it can attack
+
+- A folder on your Mac.
+- A website address that starts with `https://`.
+
+Only attack code and websites that you own or have permission to test.
+
+## What you choose
+
+- **A target.** One folder or one website.
+- **A goal.** Say what counts as a win.
+- **An agent.** It does the work. Your account needs access to Popshot, and the agent must be on.
+- **Optional limits.** You can set how many turns the run may spend. From MCP, you can also set how hard it looks.
+- **Optional second check.** You can name a second model that checks high findings on its own.
+
+## While it runs
+
+You can give a running Popshot a new instruction. You can also stop it.
+
+## What you get
+
+Popshot saves its findings with the run. The run list can show how many were confirmed, rejected or duplicates. It can also count hardening items.
+
+See the commands in the [CLI reference](/cli/commands#popshot) and the tools in the [MCP reference](/mcp/tools#popshot).
+
+Next: [PopFood](/popfood/overview). Back to the [Introduction](/).

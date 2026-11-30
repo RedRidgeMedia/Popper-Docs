@@ -1,0 +1,154 @@
+---
+title: "CLI commands"
+description: "Commands and flags for reviews, Popshot and setup. PopFood commands have their own page."
+icon: "rectangle-terminal"
+---
+
+## Common flags
+
+The subcommands below accept these two flags. `popper ui` is the exception, so run it with nothing after it. `popper mcp` alone is a group, so add `install`, `remove` or `status`.
+
+| Flag | What it does |
+|---|---|
+| `--json` | Prints one JSON document on stdout. |
+| `--no-start` | Never starts POPPER. Exits with code 3 if POPPER isn't running and the command needs it. |
+
+Use `popper --help` for help and `popper --version` for the version.
+
+For a review, get the `runId` from `popper runs` and a `findingId` from `popper show`. For Popshot and PopFood run IDs, use `popper popshots` and `popper popfoods`.
+
+An agent value looks like `provider[:model[:effort]]`. Run `popper agents` for valid IDs. Effort is `low`, `standard`, `high` or `maximum`. Leave the model empty for automatic.
+
+## Review
+
+### `popper review <target>`
+
+Starts one review. `popper run` does the same.
+
+The target is a folder path, `owner/repo`, `owner/repo@ref` or `owner/repo#123`. Start a folder path with `./` or `/` if it looks like `owner/repo`. For a GitHub target, install the GitHub CLI (`gh`) on this Mac and sign in first.
+
+| Flag | What it does | Default |
+|---|---|---|
+| `--agent` | The review agent. Required. | None |
+| `--validate-agent` | The validate agent. | Same as `--agent` |
+| `--depth` | `fast`, `standard` or `thorough`. The older words `quick`, `deep` and `pentest` also work. | `standard` |
+| `--mode` | `parallel` or `single` | `parallel` |
+| `--focus` | What the review should focus on. | Empty |
+| `--comment-on-pr` | Saves your comment choice with the review. Starting a review doesn't post to GitHub. To post reviews, set up [Automation](/github/pr-reviews). | Off |
+| `--whole` | Reviews eligible files in a folder, with or without Git changes. File exclusions and size limits still apply. | Off |
+| `--wait` | Waits and prints the report. | Off |
+| `--timeout` | Seconds `--wait` waits. | 1800 |
+| `--fail-on` | With `--wait` only. Takes `critical`, `high`, `medium` or `low`. | Off |
+
+The default depth, mode and comment choice are the app's defaults for a new review.
+
+```bash
+popper review ~/code/my-app --agent claude --wait
+popper review owner/repo#123 --agent codex --depth thorough --focus "Review security boundaries" --wait
+popper review ~/code/my-app --agent claude --wait --fail-on high --json
+```
+
+### How `--fail-on` counts
+
+For a finished review, POPPER exits with code 5 when a finding meets your level. Confirmed and partly confirmed findings count. A confirmed finding with no severity also counts. So does any withheld finding. Findings you rejected don't count.
+
+### `popper show <runId>`
+
+Shows one run with its findings. `popper view` does the same. You can pass a finding code such as `POP-1a2b3c` instead of a run ID.
+
+| Flag | What it does |
+|---|---|
+| `--fail-on` | Exits 5 when the rule above matches. |
+| `--prompt` | Prints the fix prompt. PopFood runs don't have one yet. |
+
+### More review commands
+
+| Command | Flags and arguments | What it does |
+|---|---|---|
+| `popper runs` | None | Lists runs. |
+| `popper wait <runId>` | `--timeout` (default 1800, at least 1), `--fail-on` | Waits for a run to finish. |
+| `popper report <runId>` | `--format md` or `--format json` (default `md`) | Prints the run report. |
+| `popper stop <runId>` | None | Stops a run. An ID starting `ps-` is Popshot. `pf-` is PopFood. |
+| `popper reject <runId> <findingId>` | `--reason` (required, up to 2,000 characters) | Rejects a finding. |
+| `popper restore <runId> <findingId>` | None | Undoes your rejection. |
+| `popper suggest-patch <runId> <findingId>` | None | Prepares a patch in a scratch copy. |
+| `popper verify-rest <runId>` | None | Checks the remaining findings. |
+| `popper resume <runId>` | None | Resumes an interrupted review as a new run. |
+| `popper history <runId>` | None | Reads a review's finding history. |
+| `popper events <runId>` | `--since` (default 0) | Reads review updates after an event number. |
+| `popper prepare <path>` | None | Gets a folder ready so its review starts sooner. |
+| `popper rename <runId> <name>` | None | Renames a review. |
+| `popper archive <runId>` | None | Archives a finished review. |
+| `popper delete <runId>` | `--yes` (required to delete) | Deletes an archived, finished review for good. |
+| `popper saved` | `--limit` (1 or more) | Lists saved reviews from earlier app sessions. |
+| `popper saved show <runId>` | None | Reads one saved review. |
+| `popper trace <runId>` | None | Prints the path of the run's diagnostic trace. |
+
+### `popper decide <runId> <pauseEventId> <decisionJson>`
+
+Answers a paused run. First, run `popper events <runId>`. Find the `run.paused` event and use its `eventId` as `pauseEventId`.
+
+Put your two IDs in `RUN_ID` and `PAUSE_EVENT_ID`. Then send one of these decisions:
+
+```bash
+popper decide "$RUN_ID" "$PAUSE_EVENT_ID" '{"action":"continue"}'
+popper decide "$RUN_ID" "$PAUSE_EVENT_ID" '{"action":"stop"}'
+popper decide "$RUN_ID" "$PAUSE_EVENT_ID" '{"action":"switch-agent","providerId":"codex"}'
+```
+
+## Popshot
+
+### `popper popshot <target>`
+
+Starts a Popshot run. The target is a local folder or a website address starting with `https://`. An address starting with `http://` also works.
+
+| Flag | What it does | Default |
+|---|---|---|
+| `--objective` | What counts as a win. Required. | None |
+| `--agent` | The agent. Required. | None |
+| `--check-model` | A second, blind check model for High findings. | Off |
+| `--max-ticks` | How many turns the run may spend. | Unset |
+| `--wait` | Waits and prints the findings. | Off |
+| `--timeout` | Seconds `--wait` waits. | 10800 |
+
+```bash
+popper popshot https://staging.example.com --agent claude --objective "Find authentication bypasses" --wait
+```
+
+### More Popshot commands
+
+| Command | Flags and arguments | What it does |
+|---|---|---|
+| `popper popshots` | None | Lists Popshot runs. |
+| `popper popshot-show <runId>` | `--prompt` | Shows a run and its findings. |
+| `popper popshot-direct <runId> <instruction>` | None | Gives a running Popshot a new instruction. |
+
+## Setup commands
+
+| Command | Flags | What it does |
+|---|---|---|
+| `popper agents` | None | Lists agents, models, efforts and which are on. |
+| `popper app` | None | Opens the POPPER window, and starts POPPER if needed. |
+| `popper doctor` | None | Checks the connection, app, agents and `PATH`. |
+| `popper mcp install` | `--agent <id>`, repeat for more | Adds the MCP server to your agents. With no `--agent`, it uses detected agents that need it. |
+| `popper mcp remove` | `--agent <id>`, repeat for more | Removes it. With no `--agent`, it removes it from each agent that has it. |
+| `popper mcp status` | None | Shows where it's installed. |
+| `popper ui` | None | Opens the menu in a terminal. |
+
+See [agent IDs](/mcp/install#agent-ids) for `--agent` values.
+
+For PopFood, see [PopFood commands](/cli/popfood-commands).
+
+## Exit codes
+
+| Code | Meaning |
+|---|---|
+| `0` | Success |
+| `1` | Usage error |
+| `2` | The command or run failed |
+| `3` | POPPER isn't running |
+| `4` | A wait timed out |
+| `5` | `--fail-on` matched |
+| `130` | Interrupted |
+
+Next: [PopFood commands](/cli/popfood-commands). Back to the [Introduction](/).

@@ -1,0 +1,61 @@
+---
+title: "Commands and comments"
+description: "The @popper commands you can comment, and what POPPER posts on a pull request."
+icon: "comment"
+---
+
+## `@popper` commands
+
+To use these commands, you must be a repository owner, member or collaborator. You also need `write`, `maintain` or `admin` access. POPPER ignores comments from bots. Put the command on the first line of your comment.
+
+Commands work only in a connected repository with **Auto-review** on.
+
+| Comment | What it does |
+|---|---|
+| `@popper review` or `@popper start-review` | Reviews the pull request again. Add a focus after it, such as `@popper review check the auth code`. |
+| `@popper pause` | Pauses automatic reviews on this pull request. It also stops new review, changelog and question requests until you resume. |
+| `@popper resume` | Lifts the pause on this pull request. Your repository's review settings still apply. |
+| `@popper help` | Shows the list of commands. |
+| `@popper ask <question>` | Answers a question about this pull request. POPPER keeps up to 500 characters of it. |
+| `@popper changelog` | Suggests a changelog entry. Post it as a top-level pull request comment. |
+| `@popper wrong` | Reply with it on a POPPER finding's review thread. You can add a reason. POPPER records the finding as not useful and tries to resolve the thread. |
+
+Rules for typing them:
+
+- `pause`, `resume` and `help` must be alone on the first line.
+- `changelog` must be the whole comment.
+- `review` takes the focus from the first line only. POPPER keeps up to 500 characters of it.
+- `review`, `ask` and `changelog` need an open pull request that isn't paused. Your account also needs Automation access, and a Mac with Automation on must take the request.
+
+## What POPPER posts
+
+### One status comment
+
+POPPER keeps one status comment on the pull request and updates it. It normally appears after a Mac takes the review. POPPER can reply to commands before that.
+
+| Heading you see | Meaning |
+|---|---|
+| A Popper agent is reviewing this PR. Stand by for results. | A review is running. |
+| Waiting for your Mac | The Mac went offline. The review waits up to 24 hours. |
+| Review ready | POPPER finished. It posts after you approve it in POPPER. |
+| Walkthrough | The review has findings. A table counts them by severity. With **Check only**, the result can show in the check instead. |
+| No issues found | POPPER posted no findings for what it reviewed. Check the comment for anything it couldn't finish. |
+| Popper couldn't finish this review | The comment gives a reason. |
+| Popper didn't review this PR because it's too large | It's over your Mac's size limits. |
+| Nothing to review | Automatic reviews are off, or the changes were all skipped. |
+| Your Mac was busy | Your Mac was already running its limit of reviews. |
+| Review stopped | The pull request closed before the review finished. |
+| Review out of date | A new commit made this review out of date before POPPER could post it. |
+| Review dismissed | This review wasn't posted. |
+| Review finished after merge | The pull request merged first. Findings stay in POPPER. |
+| Review skipped | No Mac took the review, none was online for 24 hours, or an approval wait ran out. This shows only if the status comment had already appeared. |
+
+### Comments on lines
+
+POPPER comments on the exact lines when GitHub can place them. Other findings go in the review summary. With **One-click fixes** on, a comment can include a fix you apply. A comment can ask you to react with a thumbs up or thumbs down.
+
+### A check named Popper
+
+After the status comment appears, POPPER also reports in a GitHub check named **Popper**. It fails when a confirmed finding meets your **Fail the check on** setting, or a blocker is open. When it reviews only new commits, an earlier failure can stay. The default is **High or worse**. Partly confirmed findings don't fail it on their own.
+
+Next: [The `.popper.yml` file](/github/popper-yml). Back to the [Introduction](/).

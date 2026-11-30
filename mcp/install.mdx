@@ -1,0 +1,62 @@
+---
+title: "Connect your coding agent"
+description: "Add POPPER's MCP server to your coding agent."
+icon: "plug-circle-plus"
+---
+
+MCP is how a coding agent talks to other tools. POPPER's MCP server lets your agent start reviews, wait for them and read findings.
+
+## Add it from Settings
+
+<Steps>
+  <Step title="Open Integrations">
+    In POPPER, open **Settings**, then **Integrations**.
+  </Step>
+  <Step title="Click Connect agents">
+    In the **Agent tools and skill** card, click **Connect agents**.
+  </Step>
+  <Step title="Choose your agents">
+    Tick the agents you use.
+  </Step>
+  <Step title="Install and restart">
+    Click **Install**. Restart the agents you changed.
+  </Step>
+</Steps>
+
+POPPER adds its tools to each agent you pick. It also adds the `/popper` skill if the agent has a skills folder. If you added your own `popper` skill, POPPER leaves it alone.
+
+<Warning>
+In your agent's MCP settings, the server is saved under the key `gawblin`. Look for that name.
+</Warning>
+
+## Add it from the terminal
+
+First, [install the `popper` command](/cli/install).
+
+```bash
+popper mcp install                      # detected agents that need it
+popper mcp install --agent claude-code  # one agent, repeat the flag for more
+popper mcp status                       # where it's installed
+popper mcp remove --agent codex         # remove it
+```
+
+POPPER backs up a config file before it changes it. If it can't safely read a file, it leaves the file alone.
+
+## Agent IDs
+
+Use these values with `--agent`. POPPER may ask you to add the server by hand for some agents.
+
+| ID | ID | ID |
+|---|---|---|
+| `claude-code` | `codex` | `grok` |
+| `cursor` | `oh-my-pi` | `antigravity` |
+| `gemini-cli` | `opencode` | `kimi` |
+| `kilo` | `copilot` | `factory` |
+| `qwen` | `cline` | `goose` |
+| `auggie` | `amp` | `kiro` |
+| `junie` | `vibe` | `hermes` |
+| `openclaw` | `codebuddy` | `pi` |
+| `qoder` | `devin` | `muse` |
+| `prime` | `mimo` | |
+
+Next: [MCP tools](/mcp/tools). Back to the [Introduction](/).

@@ -1,0 +1,51 @@
+---
+title: "Install the CLI"
+description: "Add the popper command to your terminal from POPPER's Settings."
+icon: "terminal"
+---
+
+The `popper` command comes with the Mac app. You turn it on from Settings.
+
+## Install
+
+<Steps>
+  <Step title="Open Settings">
+    In POPPER, open **Settings**, then **Integrations**.
+  </Step>
+  <Step title="Click Install CLI">
+    In the **Command line** card, click **Install CLI**. Then click **Install**.
+  </Step>
+  <Step title="Open a new terminal">
+    You'll see "Installed. Open a new terminal and run popper --help." Do that.
+  </Step>
+</Steps>
+
+The command lives at `~/.local/bin/popper`. If your shell can't find it, add this line to your shell profile:
+
+```bash
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+<Note>
+If another `popper` command is already there, POPPER leaves it alone and shows **Name taken**.
+</Note>
+
+## Check your setup
+
+```bash
+popper doctor
+```
+
+It checks the connection to the app, the agents that are on, and your `PATH`.
+
+## The menu
+
+Run `popper` with nothing after it, or run `popper ui`, to open a menu in your terminal. This works only in a real terminal window.
+
+In an interactive terminal, `popper review` and `popper popshot` ask for a missing target or `--agent`. Popshot also asks for a missing `--objective`. With `--json`, you get a usage error instead.
+
+## The app starts when you need it
+
+Commands that need the app can start it in the background. `popper doctor` and the `popper mcp` commands run without starting it. Add `--no-start` to stop the app from starting.
+
+Next: [CLI commands](/cli/commands). Back to the [Introduction](/).

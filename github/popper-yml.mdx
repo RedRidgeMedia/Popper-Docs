@@ -1,0 +1,66 @@
+---
+title: ".popper.yml reference"
+description: "Every key you can set in a repository's .popper.yml file."
+icon: "file-code"
+---
+
+Add a `.popper.yml` file to your repository to control GitHub reviews. POPPER reads it from your default branch.
+
+## Example
+
+```yaml
+reviews:
+  auto: true
+  ignore:
+    - "dist/**"
+  instructions: "Check every new API route for missing auth."
+  skip_docs_only: true
+  rules_files:
+    - "docs/review-notes.md"
+  folders:
+    - folder: "apps/web"
+      ignore:
+        - "public/**"
+      instructions: "Watch for client-side secrets."
+```
+
+## Keys
+
+Every key goes under `reviews`.
+
+| Key | Type and limit | Default | What it does |
+|---|---|---|---|
+| `reviews.auto` | true or false | `true` | Allows automatic reviews for this repository. |
+| `reviews.ignore` | List, up to 100 items of up to 300 characters | Empty list | Leaves matching paths out of the review. |
+| `reviews.instructions` | Text | Empty | Adds repository-wide instructions. POPPER keeps up to 2,000 characters. |
+| `reviews.skip_docs_only` | true or false | `false` | Skips a review when every changed file is in `docs/` or ends in `.md`, `.mdx` or `.txt`. This includes reviews you ask for. |
+| `reviews.rules_files` | List, up to 20 items of up to 300 characters | `AGENTS.md` and `CLAUDE.md` | Replaces the default list with files from the default branch. Use `[]` to load none. |
+| `reviews.folders` | List, up to 20 rows | Empty list | Sets extra rules per folder. Use each folder name once. |
+
+## Folder rows
+
+For each changed file it reviews, POPPER uses the closest matching folder row. Folder rows don't apply to pull requests with 3,000 or more changed files.
+
+| Key | Type and limit | What it does |
+|---|---|---|
+| `folder` | Required. A relative path with `/`, or `.` for the root | Names the folder. |
+| `ignore` | List, up to 100 items of up to 300 characters | Leaves matching paths under this folder out of the review. |
+| `instructions` | Text, up to 2,000 characters | Adds instructions only for files under this rule. |
+
+## Ignore paths
+
+Paths in `reviews.ignore` add to the paths you ignore in the repository's settings in Automation.
+
+## When something is wrong
+
+- The file can be up to 16 KiB. A bigger file, or one with YAML errors or warnings, can't be read.
+- If POPPER can't read the file, it says: "Popper couldn't read .popper.yml, so it used this repo's settings."
+- If POPPER skips some settings, it says how many it ignored.
+- If the folder rules are invalid, POPPER ignores them and says so.
+- With no `.popper.yml` file, POPPER uses its defaults.
+
+## Turn off automatic reviews
+
+Set `reviews.auto` to `false`. The pull request comment then says automatic reviews are off. With **Auto-review** still on in Automation, you can comment `@popper review`.
+
+Next: [Commands and comments](/github/commands). Back to the [Introduction](/).
