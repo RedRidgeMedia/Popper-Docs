@@ -1,6 +1,6 @@
 ---
 title: "Install and run your first review"
-description: "A short lesson that takes you from install to your first finding."
+description: "Install POPPER, run one local review and learn how to read the results."
 icon: "rocket"
 ---
 
@@ -12,13 +12,13 @@ You need these:
 
 - A Mac.
 - An AI coding agent, such as Claude Code or Codex. An API key works too.
-- A project folder with a change you haven't committed.
+- A Git project folder with an uncommitted change to a source code file.
 
 ## Steps
 
 <Steps>
   <Step title="Get the app">
-    POPPER ships as a Mac app in a DMG file. Get it with **Download for Mac**, then open POPPER.
+    On the [POPPER website](https://popper.buzz), click **Download for Mac**. Sign up or sign in if the site asks. Then install POPPER and open it.
   </Step>
   <Step title="Finish the welcome screens">
     The first run shows Welcome, Sign in, About you, Agents and Permissions screens. You can skip steps with buttons such as **Continue without signing in**, **Not now** and **Skip for now**.
@@ -26,12 +26,12 @@ You need these:
     The Permissions screen is for testing your Mac apps. You don't need it for this lesson.
   </Step>
   <Step title="Connect your account">
-    Connect your account to use your phone, Automation and your plan on this Mac. Open **Account** and click **Connect**. You sign in with your browser.
+    You can skip this step for a local review. To use your phone or Automation, open **Settings**, then **Account**. Click **Connect** and sign in with your browser.
   </Step>
   <Step title="Check your agent">
     Open **Settings**, then **Agents**. Click **Add provider** if your agent isn't in the list.
 
-    An agent shows **Signed in** or **Signed out**. If it's signed out, sign in inside that agent's own app. Then choose **Check sign-in**.
+    If an agent needs you to sign in, follow the steps POPPER shows. Then click **Check sign-in**. An agent that uses a key shows **Key saved** or **Key needed**.
   </Step>
   <Step title="Pick your folder">
     Click **New Review** in the sidebar. Under **Target**, pick **Folder** and choose your project. You can also drop a folder on the screen.
@@ -45,16 +45,16 @@ You need these:
     Under **Agents**, pick a **Review** agent and a **Validate** agent. If you pick the same one twice, POPPER tells you two different agents catch more.
   </Step>
   <Step title="Start the review">
-    Click **Start local review**. You can watch bugs show up while the review runs. Every bug gets checked a second time before you see it.
+    Click **Start local review**. You can watch findings show up while the review runs. POPPER checks them as it goes. It labels any it could only partly confirm as **Partly confirmed**. It labels any it couldn't verify as **Couldn't verify**.
   </Step>
   <Step title="Read a finding">
-    Open a finding to see its **Impact**, **How it happens** and **How to fix**. Reviews only read your code. A fix comes back as a suggestion you apply.
+    Open a finding to see its **Impact**, **How it happens** and **How to fix**, when POPPER has them. Reviews only read your code. Check any suggested fix before you apply it.
   </Step>
 </Steps>
 
 ## If you see "No uncommitted changes to review."
 
-POPPER found no new changes in your git folder. Edit a file and start again, or review a pull request instead.
+POPPER found no new changes in your git folder. Make an uncommitted change to a source code file and start again, or review a pull request instead.
 
 ## What's next
 

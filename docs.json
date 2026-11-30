@@ -2,7 +2,7 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
   "name": "POPPER",
-  "description": "Unlimited code reviews on your Mac, with the AI you already pay for.",
+  "description": "Unlimited local code reviews on your Mac, with an AI subscription or API key.",
   "colors": {
     "primary": "#186CFF",
     "light": "#8FB6FF",
