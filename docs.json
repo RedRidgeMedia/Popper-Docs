@@ -23,14 +23,14 @@
   "logo": {
     "light": "/logo/light.svg",
     "dark": "/logo/dark.svg",
-    "href": "https://popper.buzz"
+    "href": "https://popper.to"
   },
   "navigation": {
     "global": {
       "anchors": [
         {
           "anchor": "Website",
-          "href": "https://popper.buzz",
+          "href": "https://popper.to",
           "icon": "globe"
         }
       ]

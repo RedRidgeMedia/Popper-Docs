@@ -46,7 +46,7 @@ Every sentence, table row and command line on the published pages, with its proo
 | 14 | An AI coding agent, such as Claude Code or Codex. | `apps/desktop/src/renderer/features/onboarding/copy.ts:22` |
 | 14 | An API key works too. | `apps/desktop/src/renderer/features/onboarding/copy.ts:22` |
 | 15 | A Git project folder with an uncommitted change to a source code file. | `apps/desktop/src/shared/empty-run.ts:150-165`; `packages/engine-finder/src/selection.ts:96-130` |
-| 21 | On the [POPPER website](https://popper.buzz), click **Download for Mac**. | `design/night-web/src/home/Nav.tsx:135-138`; `design/night-web/src/home/sections/Final.tsx:36-81`; `docs.json` logo link. Installer delivery after sign-up is not verified. |
+| 21 | On the [POPPER website](https://popper.to), click **Download for Mac**. | `design/night-web/src/home/Nav.tsx:135-138`; `design/night-web/src/home/sections/Final.tsx:36-81`; `docs.json` logo link. Installer delivery after sign-up is not verified. |
 | 21 | Sign up or sign in if the site asks. | `design/night-web/src/home/Nav.tsx:135-138`; `design/night-web/src/home/sections/Final.tsx:36-81`; `docs.json` logo link. Installer delivery after sign-up is not verified. |
 | 21 | Then install POPPER and open it. | `design/night-web/src/home/Nav.tsx:135-138`; `design/night-web/src/home/sections/Final.tsx:36-81`; `docs.json` logo link. Installer delivery after sign-up is not verified. |
 | 24 | The first run shows Welcome, Sign in, About you, Agents and Permissions screens. | `apps/desktop/src/renderer/features/onboarding/contracts.ts:20`; `apps/desktop/src/renderer/features/onboarding/contracts.ts:24`; `apps/desktop/src/renderer/features/onboarding/steps.ts:9`; `apps/desktop/src/renderer/features/onboarding/steps.ts:10` |
