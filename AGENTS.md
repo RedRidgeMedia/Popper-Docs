@@ -28,6 +28,10 @@
 
 Agent list, always in this order and spelling: Claude Code, Codex, Grok, Cursor, OpenCode, AntiGravity, Pi, Muse, OMP, Hermes, OpenClaw.
 
+## Voice
+
+Write like `DOCS-TONE-OF-VOICE.md` (internal, not published): plain, short, honest, second person, concrete. Its "What leaves your computer" section is the model for privacy pages.
+
 ## Style preferences
 
 - Use active voice and second person ("you")
@@ -42,7 +46,7 @@ Agent list, always in this order and spelling: Claude Code, Codex, Grok, Cursor,
 
 - Say what POPPER does and what the user sees. Never explain how the engine works inside. Words that name internal steps are banned (the list is in `scripts/check-docs.mjs`, rule C6).
 - Banned brand words: AI-powered, revolutionize, supercharge, unlock, seamless, leverage, game-changer, next-generation, industry-leading, cutting-edge, empower, robust, ship with confidence, all-in-one, no fluff, no BS (rule C7).
-- No pricing page and no prices. The paid plan is not live.
+- One plan: POPPER Pro, $19/mo or $148/yr, both with a 7-day free trial. Never write "card required" or similar. Prices live only on `pricing.mdx`.
 - Write only facts you confirmed in the product source. Missing is safer than wrong.
 - Don't punch at any AI tool on the agent list.
 

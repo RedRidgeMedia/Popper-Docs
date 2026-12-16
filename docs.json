@@ -45,6 +45,8 @@
             "pages": [
               "index",
               "quickstart",
+              "pricing",
+              "what-leaves-your-computer",
               "changelog"
             ]
           },

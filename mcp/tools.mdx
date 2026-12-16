@@ -77,7 +77,8 @@ For a repository or pull request, install the GitHub CLI (`gh`) on this Mac and 
 | `popper_decide_pause` | `runId`, `pauseEventId`, `decision` | Answers a paused run. |
 | `popper_resume_run` | `runId` | Resumes an interrupted review as a new run. |
 | `popper_verify_rest` | `runId` | Checks the remaining findings. |
-| `popper_suggest_patch` | `runId`, `findingId` | Prepares a patch in a scratch copy. Your project stays unchanged. |
+| `popper_fix` | `runId`, `findingIds` | Starts fixes for the findings you pick from a finished run. Use it only when you ask. |
+| `popper_fix_status` | `batchId` | Shows how a batch of fixes is going. |
 | `popper_reject_finding` | `runId`, `findingId`, `reason` (up to 2,000 characters) | Marks a finding rejected by you. |
 | `popper_restore_finding` | `runId`, `findingId` | Undoes your rejection. |
 | `popper_archive_run` | `runId` | Archives a review. |
@@ -118,6 +119,7 @@ For `popper_start_popshot`:
 |---|---|---|
 | `popper_start_popfood` | See the next table. | Starts a PopFood run on a website or Mac app. |
 | `popper_list_popfood` | None | Lists PopFood runs, past ones too. |
+| `popper_list_popfood_emails` | None | Lists your saved PopFood test emails, for a run that needs an inbox. |
 | `popper_get_popfood` | `runId` | Reads a run, its findings and any waiting question. |
 | `popper_wait_for_popfood` | `runId`, optional `timeoutSeconds` (up to 1800, default 300) | Waits for a run. |
 | `popper_stop_popfood` | `runId` | Stops a run. |
